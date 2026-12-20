@@ -67,7 +67,7 @@ function StatusCard({ kind }) {
 
   return (
     <div className="mx-auto max-w-3xl px-5 py-14 lg:px-8 lg:py-20">
-      <div className="surface overflow-hidden">
+      <div className="surface overflow-hidden" role="status" aria-live="polite">
         <div className={`flex flex-col items-center px-7 py-10 text-center ${config.className}`}>
           <Icon size={46} strokeWidth={1.6} />
           <h1 className="mt-5 font-display text-3xl">{config.title}</h1>
@@ -119,6 +119,13 @@ function StatusCard({ kind }) {
       <p className="mt-6 flex items-center justify-center gap-2 text-xs text-muted">
         <ShieldCheck size={14} className="text-leaf" /> KrishiHaat never stores card details.
       </p>
+      <div className="mx-auto mt-5 flex max-w-md flex-col items-center rounded-2xl border border-line bg-white/70 px-5 py-4 text-center">
+        <p className="text-sm font-semibold text-forest">Need help with this payment?</p>
+        <p className="mt-1 text-xs text-muted">Learn how confirmations, failures, and refunds are handled.</p>
+        <Link href="/payment/help" className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-leaf hover:text-forest">
+          Read payment help <ArrowRight size={14} />
+        </Link>
+      </div>
     </div>
   );
 }
@@ -221,6 +228,9 @@ export function MockCheckout() {
           </button>
           <button className="btn-ghost" onClick={decline} disabled={busy || !order}>Simulate failure</button>
         </div>
+        <p className="mt-6 text-xs text-muted">
+          This is a review-only simulation. <Link href="/payment/help" className="font-semibold text-leaf hover:underline">How payments work</Link>
+        </p>
       </div>
     </div>
   );
