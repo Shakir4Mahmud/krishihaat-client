@@ -18,11 +18,12 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className="h-full antialiased">
       <body className="min-h-full flex flex-col">
+        <a href="#main-content" className="skip-link">Skip to content</a>
         <AuthProvider>
           <Suspense fallback={<div className="h-16 border-b border-line bg-white/80" />}>
             <Navbar />
           </Suspense>
-          <main className="flex-1">{children}</main>
+          <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
           <Footer />
           <Toaster richColors position="top-center" closeButton />
         </AuthProvider>

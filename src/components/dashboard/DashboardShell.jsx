@@ -91,6 +91,7 @@ export function DashboardShell({ role, title, description, children }) {
                 <Link
                   key={href}
                   href={href}
+                  aria-current={isActive({ href, exact }) ? "page" : undefined}
                   className={`flex items-center gap-3 rounded-lg px-4 py-2.5 text-sm font-medium transition ${
                     isActive({ href, exact })
                       ? "bg-forest text-white"
@@ -102,6 +103,7 @@ export function DashboardShell({ role, title, description, children }) {
               ))}
               <Link
                 href="/dashboard/profile"
+                aria-current={pathname === "/dashboard/profile" ? "page" : undefined}
                 className={`mt-2 flex items-center gap-3 border-t border-line px-4 pt-4 text-sm font-medium transition ${pathname === "/dashboard/profile" ? "text-leaf" : "text-muted hover:text-forest"}`}
               >
                 <Settings size={17} /> My profile
