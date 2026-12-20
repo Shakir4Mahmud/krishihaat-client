@@ -1,69 +1,176 @@
-import Image from "next/image";
+import { Suspense } from "react";
+import Link from "next/link";
+import {
+  ArrowRight,
+  BadgeCheck,
+  Leaf,
+  ShieldCheck,
+  Sprout,
+  Truck,
+  Wallet,
+} from "lucide-react";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { LatestHarvests, LatestHarvestsFallback } from "@/components/home/LatestHarvests";
 
-export default function Home() {
+const steps = [
+  {
+    icon: Sprout,
+    title: "Pick a harvest",
+    text: "Browse open batches with the farm, district and harvest date up front.",
+  },
+  {
+    icon: Wallet,
+    title: "Pre-order your share",
+    text: "Reserve by the kilo and pay securely. The price is locked before harvest.",
+  },
+  {
+    icon: Truck,
+    title: "Receive it fresh",
+    text: "Your operator dispatches the batch and you track it to your door.",
+  },
+];
+
+const promises = [
+  { icon: BadgeCheck, title: "Verified growers", text: "Every operator is reviewed by our admin team." },
+  { icon: ShieldCheck, title: "Fair, fixed pricing", text: "No market-day surprises — you know the price today." },
+  { icon: Leaf, title: "Less food waste", text: "Harvest planning starts with real, committed orders." },
+];
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div>
+      <section className="relative overflow-hidden border-b border-line">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 lg:grid-cols-[1.05fr_.95fr] lg:px-8 lg:py-24">
+          <div>
+            <p className="eyebrow mb-5 flex items-center gap-2">
+              <span className="h-px w-8 bg-gold" /> Farm to home, responsibly
+            </p>
+            <h1 className="font-display text-[clamp(2.6rem,6vw,4.6rem)] leading-[1.04] tracking-tight text-forest">
+              Pre-order the harvest,
+              <span className="block text-leaf">straight from the field.</span>
+            </h1>
+            <p className="mt-7 max-w-xl text-[1.05rem] leading-relaxed text-muted">
+              KrishiHaat connects Bangladeshi families with verified farmer groups.
+              Choose the crop you love, reserve your kilograms before harvest, and
+              let the farm plan with confidence.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Link href="/batches" className="btn-primary !px-7 !py-3">
+                Explore harvests <ArrowRight size={17} />
+              </Link>
+              <Link href="/about" className="btn-secondary !px-7 !py-3">
+                How it works
+              </Link>
+            </div>
+            <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm text-muted">
+              <span><strong className="text-forest">8</strong> crop varieties</span>
+              <span><strong className="text-forest">64</strong> districts covered</span>
+              <span><strong className="text-forest">100%</strong> pre-ordered</span>
+            </div>
+          </div>
+
+          <div className="relative">
+            <div className="absolute -inset-5 rounded-[3rem] bg-[#e5eddf] blur-2xl" />
+            <div className="relative overflow-hidden rounded-[2rem] border border-line bg-white shadow-[0_30px_80px_-45px_rgba(23,74,50,.7)]">
+              <img
+                src="/images/mango.svg"
+                alt="Fresh Himsagar mangoes ready for pre-order"
+                className="aspect-[16/10] w-full object-cover"
+              />
+              <div className="flex items-center justify-between gap-4 px-6 py-5">
+                <div>
+                  <p className="eyebrow">Featured this week</p>
+                  <p className="mt-1 font-display text-xl text-forest">Himsagar Mango</p>
+                  <p className="text-sm text-muted">Rajshahi · Harvests in 18 days</p>
+                </div>
+                <span className="badge bg-[#eaf2ea] text-leaf">Open for pre-order</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-20">
+        <SectionHeading
+          eyebrow="How KrishiHaat works"
+          title="Three simple steps from field to home"
+          description="A short, transparent path that helps farmers plan and families eat well."
+          align="center"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {steps.map(({ icon: Icon, title, text }, index) => (
+            <div key={title} className="surface relative p-7">
+              <span className="absolute right-5 top-5 font-display text-4xl text-line">0{index + 1}</span>
+              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#eaf2ea] text-leaf">
+                <Icon size={22} />
+              </span>
+              <h3 className="mt-5 font-display text-xl text-forest">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
+            </div>
+          ))}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+      </section>
+
+      <section className="border-y border-line bg-white/60">
+        <div className="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-20">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHeading
+              eyebrow="Open now"
+              title="Fresh from the field"
+              description="These batches are accepting pre-orders right now."
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <Link href="/batches" className="inline-flex items-center gap-1 text-sm font-semibold text-leaf hover:text-forest">
+              See all batches <ArrowRight size={16} />
+            </Link>
+          </div>
+          <div className="mt-10">
+            <Suspense fallback={<LatestHarvestsFallback />}>
+              <LatestHarvests />
+            </Suspense>
+          </div>
         </div>
-      </main>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-20">
+        <SectionHeading
+          eyebrow="Why it matters"
+          title="A better deal on both sides"
+          description="KrishiHaat is built around trust, fairness and a season planned together."
+        />
+        <div className="mt-10 grid gap-6 sm:grid-cols-3">
+          {promises.map(({ icon: Icon, title, text }) => (
+            <div key={title} className="flex gap-4 rounded-2xl bg-white p-6 ring-1 ring-line">
+              <Icon size={22} className="mt-0.5 shrink-0 text-gold" />
+              <div>
+                <h3 className="font-semibold text-forest">{title}</h3>
+                <p className="mt-1 text-sm text-muted">{text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 pb-20 lg:px-8">
+        <div className="relative overflow-hidden rounded-[2rem] bg-forest px-7 py-14 text-center text-white sm:px-12">
+          <div className="absolute -right-16 -top-16 h-60 w-60 rounded-full bg-white/5" />
+          <div className="absolute -bottom-20 -left-10 h-64 w-64 rounded-full bg-white/5" />
+          <p className="eyebrow !text-gold">Ready when you are</p>
+          <h2 className="mx-auto mt-4 max-w-2xl font-display text-3xl leading-tight sm:text-4xl">
+            Your next meal could start with a farmer&apos;s plan.
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl text-sm text-white/70">
+            Create a free account, choose your district, and follow every order from reservation to delivery.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Link href="/register" className="btn-primary !bg-gold !text-forest hover:!bg-[#e5ad45]">
+              Join KrishiHaat
+            </Link>
+            <Link href="/ai" className="btn-secondary !border-white/40 !text-white hover:!bg-white hover:!text-forest">
+              Ask the AI assistant
+            </Link>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
