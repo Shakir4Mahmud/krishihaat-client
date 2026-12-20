@@ -4,19 +4,22 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { BatchCard } from "@/components/batches/BatchCard";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { ApiErrorState } from "@/components/ui/ApiErrorState";
 import { Spinner, SkeletonGrid } from "@/components/ui/Spinner";
 import { useApi } from "@/lib/useApi";
 import { endpoints } from "@/lib/api";
 
 export function LatestHarvests() {
-  const { data, loading, error } = useApi(endpoints.latestBatches);
+  const { data, loading, error, reload } = useApi(endpoints.latestBatches);
 
   if (loading) return <SkeletonGrid count={6} />;
   if (error) {
     return (
-      <div className="surface p-8 text-center text-sm text-muted">
-        Latest harvests could not be loaded. The server may still be starting.
-      </div>
+      <ApiErrorState
+        title="Latest harvests are not in yet"
+        message="The harvest service may still be starting. Please try the field note again in a moment."
+        onRetry={reload}
+      />
     );
   }
   if (!data?.length) {

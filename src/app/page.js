@@ -40,13 +40,13 @@ const promises = [
 export default function HomePage() {
   return (
     <div>
-      <section className="relative overflow-hidden border-b border-line">
+      <section className="paper-grain relative overflow-hidden border-b border-line">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 lg:grid-cols-[1.05fr_.95fr] lg:px-8 lg:py-24">
           <div>
             <p className="eyebrow mb-5 flex items-center gap-2">
               <span className="h-px w-8 bg-gold" /> Farm to home, responsibly
             </p>
-            <h1 className="font-display text-[clamp(2.6rem,6vw,4.6rem)] leading-[1.04] tracking-tight text-forest">
+            <h1 className="font-display text-[clamp(2.6rem,6vw,4.6rem)] leading-[1.04] tracking-tight text-balance text-forest">
               Pre-order the harvest,
               <span className="block text-leaf">straight from the field.</span>
             </h1>
@@ -87,6 +87,10 @@ export default function HomePage() {
                 <span className="badge bg-[#eaf2ea] text-leaf">Open for pre-order</span>
               </div>
             </div>
+            <div className="absolute -bottom-5 -left-5 hidden rotate-[-3deg] rounded-xl border border-line bg-white px-4 py-3 shadow-lg sm:block">
+              <p className="eyebrow !text-gold">Field note</p>
+              <p className="mt-1 text-xs font-semibold text-forest">Picked with care, planned with you.</p>
+            </div>
           </div>
         </div>
       </section>
@@ -100,7 +104,7 @@ export default function HomePage() {
         />
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {steps.map(({ icon: Icon, title, text }, index) => (
-            <div key={title} className="surface relative p-7">
+            <div key={title} className="step-card surface relative p-7">
               <span className="absolute right-5 top-5 font-display text-4xl text-line">0{index + 1}</span>
               <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#eaf2ea] text-leaf">
                 <Icon size={22} />
@@ -140,7 +144,7 @@ export default function HomePage() {
         />
         <div className="mt-10 grid gap-6 sm:grid-cols-3">
           {promises.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="flex gap-4 rounded-2xl bg-white p-6 ring-1 ring-line">
+            <div key={title} className="promise-card flex gap-4 rounded-2xl bg-white p-6 ring-1 ring-line">
               <Icon size={22} className="mt-0.5 shrink-0 text-gold" />
               <div>
                 <h3 className="font-semibold text-forest">{title}</h3>
@@ -152,7 +156,7 @@ export default function HomePage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-5 pb-20 lg:px-8">
-        <div className="relative overflow-hidden rounded-[2rem] bg-forest px-7 py-14 text-center text-white sm:px-12">
+        <div className="cta-panel relative overflow-hidden rounded-[2rem] bg-forest px-7 py-14 text-center text-white sm:px-12">
           <div className="absolute -right-16 -top-16 h-60 w-60 rounded-full bg-white/5" />
           <div className="absolute -bottom-20 -left-10 h-64 w-64 rounded-full bg-white/5" />
           <p className="eyebrow !text-gold">Ready when you are</p>
