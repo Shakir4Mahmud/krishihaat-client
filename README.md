@@ -39,9 +39,10 @@ Only one browser-safe variable is used:
 
 ```env
 NEXT_PUBLIC_API_URL=http://localhost:5000/api
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
 
-The JWT is stored in session storage by `src/lib/api.js` and sent as `Authorization: Bearer <token>`. No secret keys belong in the client; Gemini and SSLCommerz credentials stay server-only.
+`NEXT_PUBLIC_SITE_URL` is only used to resolve absolute metadata URLs; set it to the deployed origin at release time. The JWT is stored in session storage by `src/lib/api.js` and sent as `Authorization: Bearer <token>`. No secret keys belong in the client; Gemini and SSLCommerz credentials stay server-only.
 
 ## Route map
 
@@ -54,7 +55,7 @@ The JWT is stored in session storage by `src/lib/api.js` and sent as `Authorizat
 /about                    About KrishiHaat
 /login, /register         Credential auth
 /auth/google/callback     Google OAuth handoff
-/payment/{mock,success,fail,cancel}
+/payment/{mock,success,fail,cancel,help}
 /dashboard                Role redirect
 /dashboard/user           Buyer overview
 /dashboard/user/orders    Buyer orders and reviews
@@ -98,4 +99,4 @@ npm run lint
 npm run build
 ```
 
-Both pass at last check (build generates 29 routes).
+Both pass at last check (build generates 30 routes).

@@ -1,6 +1,11 @@
 import Link from "next/link";
 import { ArrowRight, Clock3, CreditCard, RotateCcw, ShieldCheck } from "lucide-react";
 
+export const metadata = {
+  title: "Payment help",
+  description: "How KrishiHaat handles checkout confirmation, failed payments, and refunds.",
+};
+
 const notes = [
   {
     icon: Clock3,
