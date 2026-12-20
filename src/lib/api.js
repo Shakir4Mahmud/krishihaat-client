@@ -77,6 +77,7 @@ export const endpoints = {
   batches: "/batches",
   latestBatches: "/batches/latest",
   batch: (id) => `/batches/${id}`,
+  batchStatus: (id) => `/batches/${id}/status`,
   myBatches: "/batches/mine/all",
   batchOrders: (id) => `/batches/${id}/orders`,
   operatorStats: "/batches/operator/stats",
