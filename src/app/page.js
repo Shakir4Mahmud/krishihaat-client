@@ -10,6 +10,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { CropImage } from "@/components/ui/CropImage";
 import { LatestHarvests, LatestHarvestsFallback } from "@/components/home/LatestHarvests";
 
 const steps = [
@@ -72,7 +73,7 @@ export default function HomePage() {
           <div className="relative">
             <div className="absolute -inset-5 rounded-[3rem] bg-[#e5eddf] blur-2xl" />
             <div className="relative overflow-hidden rounded-[2rem] border border-line bg-white shadow-[0_30px_80px_-45px_rgba(23,74,50,.7)]">
-              <img
+              <CropImage
                 src="/images/mango.svg"
                 alt="Fresh Himsagar mangoes ready for pre-order"
                 className="aspect-[16/10] w-full object-cover"

@@ -8,6 +8,7 @@ import { bdt, shortDate } from "@/lib/format";
 import { StatusBadge } from "@/components/dashboard/StatCard";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Spinner } from "@/components/ui/Spinner";
+import { CropImage } from "@/components/ui/CropImage";
 
 const tabs = ["all", "open", "dispatched", "delivered", "cancelled"];
 
@@ -65,7 +66,7 @@ export function MyBatches() {
                   <tr key={batch._id} className="hover:bg-cream/40">
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
-                        <img src={batch.image || "/images/mango.svg"} alt="" className="h-11 w-12 rounded-lg object-cover" />
+                        <CropImage src={batch.image || "/images/mango.svg"} alt="" className="h-11 w-12 rounded-lg object-cover" />
                         <div>
                           <p className="font-semibold text-forest">{batch.title}</p>
                           <p className="mt-0.5 text-xs text-muted">{batch.cropName} · {batch.district}</p>

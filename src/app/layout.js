@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import "./globals.css";
 import { AuthProvider } from "@/lib/auth-context";
 import { Toaster } from "sonner";
@@ -18,7 +19,9 @@ export default function RootLayout({ children }) {
     <html lang="en" className="h-full antialiased">
       <body className="min-h-full flex flex-col">
         <AuthProvider>
-          <Navbar />
+          <Suspense fallback={<div className="h-16 border-b border-line bg-white/80" />}>
+            <Navbar />
+          </Suspense>
           <main className="flex-1">{children}</main>
           <Footer />
           <Toaster richColors position="top-center" closeButton />

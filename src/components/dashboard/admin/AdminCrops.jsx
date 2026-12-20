@@ -9,6 +9,7 @@ import { CROP_CATEGORIES, CATEGORY_ICONS } from "@/lib/constants";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Spinner } from "@/components/ui/Spinner";
+import { CropImage } from "@/components/ui/CropImage";
 
 const blank = { name: "", category: CROP_CATEGORIES[0], image: "", season: "", description: "", isActive: true };
 
@@ -143,7 +144,7 @@ export function AdminCrops() {
             <article key={crop._id} className="surface p-5">
               <div className="flex items-start gap-4">
                 <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-cream text-2xl">
-                  {crop.image ? <img src={crop.image} alt="" className="h-full w-full object-cover" /> : CATEGORY_ICONS[crop.category] || <Leaf size={22} />}
+                  {crop.image ? <CropImage src={crop.image} alt="" className="h-full w-full object-cover" /> : CATEGORY_ICONS[crop.category] || <Leaf size={22} />}
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">

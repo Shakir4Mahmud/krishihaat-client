@@ -21,6 +21,7 @@ import { api, endpoints } from "@/lib/api";
 import { DISTRICTS } from "@/lib/districts";
 import { bdt, badgeClass, labelFor, longDate } from "@/lib/format";
 import { Spinner } from "@/components/ui/Spinner";
+import { CropImage } from "@/components/ui/CropImage";
 
 export function BatchDetail() {
   const params = useParams();
@@ -100,7 +101,7 @@ export function BatchDetail() {
       <div className="grid gap-9 lg:grid-cols-[1.1fr_.9fr]">
         <div>
           <div className="overflow-hidden rounded-[1.5rem] border border-line bg-white">
-            <img src={batch.image || "/images/mango.svg"} alt={batch.title} className="aspect-[16/10] w-full object-cover" />
+            <CropImage src={batch.image || "/images/mango.svg"} alt={batch.title} className="aspect-[16/10] w-full object-cover" />
           </div>
 
           <div className="surface mt-6 p-7">

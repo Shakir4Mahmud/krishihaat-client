@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { Logo } from "./Logo";
 import { useAuth } from "@/lib/auth-context";
 import { initials } from "@/lib/format";
+import { CropImage } from "@/components/ui/CropImage";
 
 const links = [
   { href: "/", label: "Home" },
@@ -63,7 +64,7 @@ export function Navbar() {
                 className="flex items-center gap-2 rounded-full border border-line bg-white py-1 pl-1 pr-3 transition hover:border-leaf"
               >
                 {user.image ? (
-                  <img src={user.image} alt={user.name} className="h-8 w-8 rounded-full object-cover" />
+                  <CropImage src={user.image} alt={user.name} className="h-8 w-8 rounded-full object-cover" />
                 ) : (
                   <span className="flex h-8 w-8 items-center justify-center rounded-full bg-leaf text-xs font-bold text-white">
                     {initials(user.name)}

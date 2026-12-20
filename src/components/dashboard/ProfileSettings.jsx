@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 import { BadgeCheck, Save } from "lucide-react";
 import { api, endpoints } from "@/lib/api";
@@ -9,31 +9,22 @@ import { DISTRICTS } from "@/lib/districts";
 import { initials, labelFor } from "@/lib/format";
 import { StatusBadge } from "@/components/dashboard/StatCard";
 import { Spinner } from "@/components/ui/Spinner";
+import { CropImage } from "@/components/ui/CropImage";
 
-export function ProfileSettings() {
-  const { user, loading, updateUser } = useAuth();
-  const [form, setForm] = useState({
-    name: "",
-    phone: "",
-    district: "",
-    address: "",
-    farmName: "",
-    image: "",
-  });
+function formFromUser(user) {
+  return {
+    name: user.name || "",
+    phone: user.phone || "",
+    district: user.district || "",
+    address: user.address || "",
+    farmName: user.farmName || "",
+    image: user.image || "",
+  };
+}
+
+function ProfileForm({ user, updateUser }) {
+  const [form, setForm] = useState(() => formFromUser(user));
   const [busy, setBusy] = useState(false);
-
-  useEffect(() => {
-    if (!user) return;
-    setForm({
-      name: user.name || "",
-      phone: user.phone || "",
-      district: user.district || "",
-      address: user.address || "",
-      farmName: user.farmName || "",
-      image: user.image || "",
-    });
-  }, [user]);
-
   const set = (key) => (event) => setForm((current) => ({ ...current, [key]: event.target.value }));
 
   const save = async (event) => {
@@ -54,20 +45,18 @@ export function ProfileSettings() {
     }
   };
 
-  if (loading) return <Spinner label="Loading your profile" />;
-
   return (
     <div className="space-y-6">
       <section className="surface flex flex-wrap items-center gap-5 p-6 sm:p-7">
         <span className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-full bg-leaf text-xl font-bold text-white">
-          {form.image ? <img src={form.image} alt="" className="h-full w-full object-cover" /> : initials(form.name || user?.name)}
+          {form.image ? <CropImage src={form.image} alt="" className="h-full w-full object-cover" /> : initials(form.name || user.name)}
         </span>
         <div className="min-w-[12rem] flex-1">
-          <h2 className="font-display text-2xl text-forest">{user?.name}</h2>
-          <p className="mt-1 text-sm text-muted">{user?.email}</p>
+          <h2 className="font-display text-2xl text-forest">{user.name}</h2>
+          <p className="mt-1 text-sm text-muted">{user.email}</p>
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            <StatusBadge value={user?.role} />
-            {user?.role === "operator" && (
+            <StatusBadge value={user.role} />
+            {user.role === "operator" && (
               <span className={`badge ${user.isVerified ? "bg-emerald-50 text-emerald-800" : "bg-amber-50 text-amber-800"}`}>
                 <BadgeCheck size={12} className="mr-1 inline" />
                 {user.isVerified ? "Verified grower" : "Pending verification"}
@@ -75,7 +64,7 @@ export function ProfileSettings() {
             )}
           </div>
         </div>
-        <p className="text-xs text-muted">Role: {labelFor(user?.role)}</p>
+        <p className="text-xs text-muted">Role: {labelFor(user.role)}</p>
       </section>
 
       <form onSubmit={save} className="surface space-y-5 p-6 sm:p-8">
@@ -111,7 +100,7 @@ export function ProfileSettings() {
           <textarea id="profile-address" className="field min-h-20 resize-y" value={form.address} onChange={set("address")} placeholder="House, road, area" />
         </div>
 
-        {user?.role === "operator" && (
+        {user.role === "operator" && (
           <div>
             <label className="label" htmlFor="profile-farm">Farm name</label>
             <input id="profile-farm" className="field" value={form.farmName} onChange={set("farmName")} placeholder="Your farm or grower group" />
@@ -127,4 +116,11 @@ export function ProfileSettings() {
       </form>
     </div>
   );
+}
+
+export function ProfileSettings() {
+  const { user, loading, updateUser } = useAuth();
+
+  if (loading || !user) return <Spinner label="Loading your profile" />;
+  return <ProfileForm key={user._id} user={user} updateUser={updateUser} />;
 }

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight, CalendarDays, MapPin, Scale } from "lucide-react";
 import { bdt, shortDate } from "@/lib/format";
+import { CropImage } from "@/components/ui/CropImage";
 
 export function BatchCard({ batch, index = 0 }) {
   const soldOut = batch.availableKg <= 0;
@@ -19,7 +20,7 @@ export function BatchCard({ batch, index = 0 }) {
     >
       <div className="relative aspect-[16/10] overflow-hidden bg-[#e9eee6]">
         {batch.image ? (
-          <img src={batch.image} alt={batch.title} className="h-full w-full object-cover transition-transform duration-500 hover:scale-105" />
+          <CropImage src={batch.image} alt={batch.title} className="h-full w-full object-cover transition-transform duration-500 hover:scale-105" />
         ) : (
           <div className="flex h-full items-center justify-center text-muted">No image</div>
         )}

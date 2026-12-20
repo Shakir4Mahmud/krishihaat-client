@@ -30,7 +30,7 @@ function StatusCard({ kind }) {
     let active = true;
     if (authLoading) return () => { active = false; };
     if (!isAuthenticated || !tranId) {
-      setLoading(false);
+      Promise.resolve().then(() => { if (active) setLoading(false); });
       return () => { active = false; };
     }
 

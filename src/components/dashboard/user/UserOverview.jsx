@@ -8,6 +8,7 @@ import { bdt, shortDate } from "@/lib/format";
 import { StatCard, StatusBadge } from "@/components/dashboard/StatCard";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { SkeletonGrid } from "@/components/ui/Spinner";
+import { CropImage } from "@/components/ui/CropImage";
 
 export function UserOverview() {
   const { data: orders, loading: ordersLoading, error: ordersError } = useApi(endpoints.myOrders, { auth: true });
@@ -53,7 +54,7 @@ export function UserOverview() {
           <div className="divide-y divide-line">
             {orders.slice(0, 5).map((order) => (
               <div key={order._id} className="flex flex-wrap items-center gap-4 px-6 py-4">
-                <img src={order.image || "/images/mango.svg"} alt="" className="h-14 w-16 rounded-lg object-cover" />
+                <CropImage src={order.image || "/images/mango.svg"} alt="" className="h-14 w-16 rounded-lg object-cover" />
                 <div className="min-w-[12rem] flex-1">
                   <p className="text-sm font-semibold text-forest">{order.batchTitle}</p>
                   <p className="text-xs text-muted">{order.quantityKg} kg · {shortDate(order.harvestDate)}</p>

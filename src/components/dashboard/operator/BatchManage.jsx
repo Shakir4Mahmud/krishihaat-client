@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { toast } from "sonner";
@@ -19,63 +19,27 @@ const transitions = {
   cancelled: [],
 };
 
-export function BatchManage() {
-  const params = useParams();
-  const id = String(params.id || "");
-  const router = useRouter();
-  const { data, loading, error, reload } = useApi(id ? endpoints.batchOrders(id) : null, { auth: true });
-  const [busy, setBusy] = useState(false);
-  const [confirm, setConfirm] = useState(null);
-  const [form, setForm] = useState({
-    title: "",
-    description: "",
-    totalKg: "",
-    pricePerKg: "",
-    minOrderKg: "",
-    deliveryCharge: "",
-  });
-
-  useEffect(() => {
-    if (!data?.batch) return;
-    setForm({
-      title: data.batch.title || "",
-      description: data.batch.description || "",
-      totalKg: String(data.batch.totalKg ?? ""),
-      pricePerKg: String(data.batch.pricePerKg ?? ""),
-      minOrderKg: String(data.batch.minOrderKg ?? ""),
-      deliveryCharge: String(data.batch.deliveryCharge ?? ""),
-    });
-  }, [data?.batch]);
-
-  const set = (key) => (event) => setForm((current) => ({ ...current, [key]: event.target.value }));
-
-  const runConfirmed = async () => {
-    if (!confirm) return;
-    setBusy(true);
-    try {
-      if (confirm.kind === "status") {
-        await api(endpoints.batchStatus(id), { method: "PATCH", auth: true, body: { status: confirm.target } });
-        toast.success(`Batch marked ${confirm.target}`);
-      } else {
-        await api(endpoints.batch(id), { method: "DELETE", auth: true });
-        toast.success("Batch deleted");
-        router.push("/dashboard/operator/batches");
-        return;
-      }
-      await reload();
-    } catch (err) {
-      toast.error(err.message || "Could not update this batch");
-    } finally {
-      setBusy(false);
-      setConfirm(null);
-    }
+function formFromBatch(batch) {
+  return {
+    title: batch.title || "",
+    description: batch.description || "",
+    totalKg: String(batch.totalKg ?? ""),
+    pricePerKg: String(batch.pricePerKg ?? ""),
+    minOrderKg: String(batch.minOrderKg ?? ""),
+    deliveryCharge: String(batch.deliveryCharge ?? ""),
   };
+}
+
+function ManageControls({ batch, orders, summary, busy, setBusy, onConfirm, onSaved, onDelete }) {
+  const [form, setForm] = useState(() => formFromBatch(batch));
+  const set = (key) => (event) => setForm((current) => ({ ...current, [key]: event.target.value }));
+  const canEdit = batch.status === "open";
 
   const saveChanges = async (event) => {
     event.preventDefault();
     setBusy(true);
     try {
-      await api(endpoints.batch(id), {
+      await api(endpoints.batch(batch._id), {
         method: "PATCH",
         auth: true,
         body: {
@@ -88,7 +52,7 @@ export function BatchManage() {
         },
       });
       toast.success("Batch details updated");
-      await reload();
+      await onSaved();
     } catch (err) {
       toast.error(err.message || "Could not save changes");
     } finally {
@@ -96,51 +60,8 @@ export function BatchManage() {
     }
   };
 
-  if (loading) return <Spinner label="Loading batch details" />;
-  if (error || !data?.batch) {
-    return (
-      <div className="surface p-10 text-center">
-        <h2 className="font-display text-xl text-forest">Batch unavailable</h2>
-        <p className="mt-2 text-sm text-muted">{error?.message || "This harvest could not be loaded."}</p>
-        <Link href="/dashboard/operator/batches" className="btn-primary mt-6">Back to my batches</Link>
-      </div>
-    );
-  }
-
-  const { batch, orders, summary } = data;
-  const canEdit = batch.status === "open";
-
   return (
-    <div className="space-y-7">
-      <Link href="/dashboard/operator/batches" className="inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-forest">
-        <ArrowLeft size={16} /> My batches
-      </Link>
-
-      <div className="flex flex-wrap items-start justify-between gap-5">
-        <div>
-          <div className="flex flex-wrap items-center gap-3">
-            <h2 className="font-display text-2xl text-forest">{batch.title}</h2>
-            <StatusBadge value={batch.status} />
-          </div>
-          <p className="mt-2 text-sm text-muted">
-            {batch.cropName} · {batch.district} · Harvest {shortDate(batch.harvestDate)}
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Link href={`/batches/${batch._id}`} target="_blank" className="btn-ghost !py-2 !text-xs">
-            <ExternalLink size={14} /> Public view
-          </Link>
-          {canEdit && (
-            <button
-              className="inline-flex items-center gap-2 rounded-full border border-rose-200 px-4 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50"
-              onClick={() => setConfirm({ kind: "delete", title: "Delete this batch?", description: "Open batches with no paid orders can be removed. This also removes unpaid orders for this batch.", confirmLabel: "Delete batch", danger: true })}
-            >
-              <Trash2 size={14} /> Delete
-            </button>
-          )}
-        </div>
-      </div>
-
+    <>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Orders" value={summary.totalOrders} hint="All buyer reservations" icon={Users} />
         <StatCard label="Harvest sold" value={`${summary.totalKgSold} kg`} hint={`${summary.kgLeft} kg still open`} icon={Scale} />
@@ -233,7 +154,7 @@ export function BatchManage() {
                   className="btn-primary !py-2 !text-xs capitalize"
                   disabled={busy}
                   onClick={() =>
-                    setConfirm({
+                    onConfirm({
                       kind: "status",
                       target,
                       title: `Mark batch ${target}?`,
@@ -257,8 +178,103 @@ export function BatchManage() {
             <p className="font-semibold text-forest">Status path</p>
             <p className="mt-2">Open → Dispatched → Delivered. You may also cancel an open batch before dispatch.</p>
           </div>
+          {canEdit && (
+            <button
+              className="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-rose-600 hover:underline"
+              onClick={onDelete}
+            >
+              <Trash2 size={14} /> Delete this batch
+            </button>
+          )}
         </section>
       </div>
+    </>
+  );
+}
+
+export function BatchManage() {
+  const params = useParams();
+  const id = String(params.id || "");
+  const router = useRouter();
+  const { data, loading, error, reload } = useApi(id ? endpoints.batchOrders(id) : null, { auth: true });
+  const [busy, setBusy] = useState(false);
+  const [confirm, setConfirm] = useState(null);
+
+  const runConfirmed = async () => {
+    if (!confirm) return;
+    setBusy(true);
+    try {
+      if (confirm.kind === "status") {
+        await api(endpoints.batchStatus(id), { method: "PATCH", auth: true, body: { status: confirm.target } });
+        toast.success(`Batch marked ${confirm.target}`);
+        await reload();
+      } else {
+        await api(endpoints.batch(id), { method: "DELETE", auth: true });
+        toast.success("Batch deleted");
+        router.push("/dashboard/operator/batches");
+        return;
+      }
+    } catch (err) {
+      toast.error(err.message || "Could not update this batch");
+    } finally {
+      setBusy(false);
+      setConfirm(null);
+    }
+  };
+
+  if (loading) return <Spinner label="Loading batch details" />;
+  if (error || !data?.batch) {
+    return (
+      <div className="surface p-10 text-center">
+        <h2 className="font-display text-xl text-forest">Batch unavailable</h2>
+        <p className="mt-2 text-sm text-muted">{error?.message || "This harvest could not be loaded."}</p>
+        <Link href="/dashboard/operator/batches" className="btn-primary mt-6">Back to my batches</Link>
+      </div>
+    );
+  }
+
+  const { batch, orders, summary } = data;
+
+  return (
+    <div className="space-y-7">
+      <Link href="/dashboard/operator/batches" className="inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-forest">
+        <ArrowLeft size={16} /> My batches
+      </Link>
+
+      <div className="flex flex-wrap items-start justify-between gap-5">
+        <div>
+          <div className="flex flex-wrap items-center gap-3">
+            <h2 className="font-display text-2xl text-forest">{batch.title}</h2>
+            <StatusBadge value={batch.status} />
+          </div>
+          <p className="mt-2 text-sm text-muted">
+            {batch.cropName} · {batch.district} · Harvest {shortDate(batch.harvestDate)}
+          </p>
+        </div>
+        <Link href={`/batches/${batch._id}`} target="_blank" className="btn-ghost !py-2 !text-xs">
+          <ExternalLink size={14} /> Public view
+        </Link>
+      </div>
+
+      <ManageControls
+        key={`${batch._id}-${batch.updatedAt || ""}`}
+        batch={batch}
+        orders={orders}
+        summary={summary}
+        busy={busy}
+        setBusy={setBusy}
+        onConfirm={setConfirm}
+        onSaved={reload}
+        onDelete={() =>
+          setConfirm({
+            kind: "delete",
+            title: "Delete this batch?",
+            description: "Open batches with no paid orders can be removed. This also removes unpaid orders for this batch.",
+            confirmLabel: "Delete batch",
+            danger: true,
+          })
+        }
+      />
 
       <ConfirmDialog
         open={Boolean(confirm)}

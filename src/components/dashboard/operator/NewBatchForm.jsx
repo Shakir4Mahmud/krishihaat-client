@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Sparkles, WandSparkles } from "lucide-react";
@@ -10,19 +10,21 @@ import { useAuth } from "@/lib/auth-context";
 import { DISTRICTS } from "@/lib/districts";
 import { Spinner } from "@/components/ui/Spinner";
 
-const tomorrow = () => new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+const subscribe = () => () => {};
+const tomorrowSnapshot = () => new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
 
 export function NewBatchForm() {
   const router = useRouter();
   const { user } = useAuth();
   const { data: crops, loading } = useApi(endpoints.crops);
+  const minDate = useSyncExternalStore(subscribe, tomorrowSnapshot, () => "");
   const [form, setForm] = useState({
     cropId: "",
     title: "",
     description: "",
     image: "",
     district: user?.district || "",
-    harvestDate: tomorrow(),
+    harvestDate: "",
     totalKg: "",
     pricePerKg: "",
     minOrderKg: "1",
@@ -32,15 +34,12 @@ export function NewBatchForm() {
   const [writing, setWriting] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
-  useEffect(() => {
-    if (crops?.length && !form.cropId) {
-      setForm((current) => ({ ...current, cropId: crops[0]._id, image: crops[0].image || "" }));
-    }
-  }, [crops, form.cropId]);
-
   const set = (key) => (event) => setForm((current) => ({ ...current, [key]: event.target.value }));
 
-  const selectedCrop = crops?.find((crop) => crop._id === form.cropId);
+  const cropId = form.cropId || crops?.[0]?._id || "";
+  const selectedCrop = crops?.find((crop) => crop._id === cropId);
+  const image = form.image || selectedCrop?.image || "";
+  const harvestDate = form.harvestDate || minDate;
 
   const writeDescription = async () => {
     if (!selectedCrop || !form.district) {
@@ -71,12 +70,12 @@ export function NewBatchForm() {
         method: "POST",
         auth: true,
         body: {
-          cropId: form.cropId,
+          cropId,
           title: form.title,
           description: form.description,
-          image: form.image,
+          image,
           district: form.district,
-          harvestDate: new Date(form.harvestDate).toISOString(),
+          harvestDate: new Date(harvestDate).toISOString(),
           totalKg: Number(form.totalKg),
           pricePerKg: Number(form.pricePerKg),
           minOrderKg: Number(form.minOrderKg),
@@ -105,7 +104,7 @@ export function NewBatchForm() {
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label className="label" htmlFor="crop">Crop</label>
-          <select id="crop" className="field" value={form.cropId} onChange={set("cropId")} required>
+          <select id="crop" className="field" value={cropId} onChange={set("cropId")} required>
             <option value="">Choose a crop</option>
             {crops?.map((crop) => (
               <option key={crop._id} value={crop._id}>{crop.name} · {crop.category}</option>
@@ -125,7 +124,7 @@ export function NewBatchForm() {
         </div>
         <div>
           <label className="label" htmlFor="harvestDate">Harvest date</label>
-          <input id="harvestDate" className="field" type="date" min={tomorrow()} value={form.harvestDate} onChange={set("harvestDate")} required />
+          <input id="harvestDate" className="field" type="date" min={minDate || undefined} value={harvestDate} onChange={set("harvestDate")} required />
         </div>
         <div>
           <label className="label" htmlFor="totalKg">Total harvest (kg)</label>

@@ -12,14 +12,18 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     let active = true;
-    if (!getToken()) {
-      setLoading(false);
-      return () => { active = false; };
-    }
-    api(endpoints.session, { auth: true })
-      .then((data) => { if (active) setUser(data.user); })
-      .catch(() => { if (active) clearSession(); })
-      .finally(() => { if (active) setLoading(false); });
+    // Defer the no-token update so the effect body never calls setState directly.
+    Promise.resolve().then(() => {
+      if (!active) return;
+      if (!getToken()) {
+        setLoading(false);
+        return;
+      }
+      api(endpoints.session, { auth: true })
+        .then((data) => { if (active) setUser(data.user); })
+        .catch(() => { if (active) clearSession(); })
+        .finally(() => { if (active) setLoading(false); });
+    });
     return () => { active = false; };
   }, []);
 
