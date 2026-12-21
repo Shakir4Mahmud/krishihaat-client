@@ -134,6 +134,24 @@ export function PaymentSuccess() { return <StatusCard kind="success" />; }
 export function PaymentFail() { return <StatusCard kind="fail" />; }
 export function PaymentCancel() { return <StatusCard kind="cancel" />; }
 
+async function postMockCallback(path, params) {
+  const response = await fetch(`${API_BASE}/payment/${path}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams(params),
+    // The API answers callbacks with a 303 back to this app. Following that
+    // redirect from a cross-origin fetch turns it into a CORS request for an
+    // HTML page, which browsers block even though the callback succeeded.
+    // Keep the 303 opaque and let the Next router open the result page.
+    redirect: "manual",
+  });
+  if (response.type === "opaqueredirect") return;
+  if (!response.ok) {
+    const payload = await response.json().catch(() => null);
+    throw new Error(payload?.message || "Payment could not be processed. Please try again.");
+  }
+}
+
 export function MockCheckout() {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -158,11 +176,11 @@ export function MockCheckout() {
     setBusy(true);
     try {
       // A form-shaped POST matches the SSLCommerz success callback exactly.
-      // CORS permits it, and the server validates/deducts stock atomically.
-      await fetch(`${API_BASE}/payment/success`, {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams({ tran_id: tranId, val_id: "SIMULATED", card_type: "SANDBOX" }),
+      // The server validates/deducts stock atomically before redirecting.
+      await postMockCallback("success", {
+        tran_id: tranId,
+        val_id: "SIMULATED",
+        card_type: "SANDBOX",
       });
       router.push(`/payment/success?tran_id=${encodeURIComponent(tranId)}&result=confirmed`);
     } catch (error) {
@@ -182,11 +200,7 @@ export function MockCheckout() {
     submitted.current = true;
     setBusy(true);
     try {
-      await fetch(`${API_BASE}/payment/fail`, {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams({ tran_id: tranId }),
-      });
+      await postMockCallback("fail", { tran_id: tranId });
       router.push(`/payment/fail?tran_id=${encodeURIComponent(tranId)}&result=failed`);
     } catch (error) {
       submitted.current = false;
