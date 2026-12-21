@@ -10,7 +10,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { CropImage } from "@/components/ui/CropImage";
+import { Hero } from "@/components/home/Hero";
 import { LatestHarvests, LatestHarvestsFallback } from "@/components/home/LatestHarvests";
 
 const steps = [
@@ -40,60 +40,7 @@ const promises = [
 export default function HomePage() {
   return (
     <div>
-      <section className="paper-grain relative overflow-hidden border-b border-line">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 lg:grid-cols-[1.05fr_.95fr] lg:px-8 lg:py-24">
-          <div>
-            <p className="eyebrow mb-5 flex items-center gap-2">
-              <span className="h-px w-8 bg-gold" /> Farm to home, responsibly
-            </p>
-            <h1 className="font-display text-[clamp(2.6rem,6vw,4.6rem)] leading-[1.04] tracking-tight text-balance text-forest">
-              Pre-order the harvest,
-              <span className="block text-leaf">straight from the field.</span>
-            </h1>
-            <p className="mt-7 max-w-xl text-[1.05rem] leading-relaxed text-muted">
-              KrishiHaat connects Bangladeshi families with verified farmer groups.
-              Choose the crop you love, reserve your kilograms before harvest, and
-              let the farm plan with confidence.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link href="/batches" className="btn-primary !px-7 !py-3">
-                Explore harvests <ArrowRight size={17} />
-              </Link>
-              <Link href="/about" className="btn-secondary !px-7 !py-3">
-                How it works
-              </Link>
-            </div>
-            <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm text-muted">
-              <span><strong className="text-forest">13</strong> crop varieties</span>
-              <span><strong className="text-forest">64</strong> districts covered</span>
-              <span><strong className="text-forest">100%</strong> pre-ordered</span>
-            </div>
-          </div>
-
-          <div className="relative">
-            <div className="absolute -inset-5 rounded-[3rem] bg-[#e5eddf] blur-2xl" />
-            <div className="relative overflow-hidden rounded-[2rem] border border-line bg-white shadow-[0_30px_80px_-45px_rgba(23,74,50,.7)]">
-              <CropImage
-                src="/images/products/mango.jpg"
-                alt="Fresh Himsagar mangoes ready for pre-order"
-                className="aspect-[16/10] w-full object-cover"
-              />
-              <div className="flex items-center justify-between gap-4 px-6 py-5">
-                <div>
-                  <p className="eyebrow">Featured this week</p>
-                  <p className="mt-1 font-display text-xl text-forest">Himsagar Mango</p>
-                  <p className="text-sm text-muted">Rajshahi · Harvests in 18 days</p>
-                </div>
-                <span className="badge bg-[#eaf2ea] text-leaf">Open for pre-order</span>
-              </div>
-            </div>
-            <div className="absolute -bottom-5 -left-5 hidden rotate-[-3deg] rounded-xl border border-line bg-white px-4 py-3 shadow-lg sm:block">
-              <p className="eyebrow !text-gold">Field note</p>
-              <p className="mt-1 text-xs font-semibold text-forest">Picked with care, planned with you.</p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Hero />
 
       <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-20">
         <SectionHeading

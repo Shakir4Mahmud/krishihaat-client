@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
-import { ArrowRight, LockKeyhole, Mail, UserRound } from "lucide-react";
+import { ArrowRight, BadgeCheck, Leaf, LockKeyhole, Mail, ShieldCheck, Sprout, Truck, UserRound } from "lucide-react";
+import { motion } from "framer-motion";
 import { useAuth } from "@/lib/auth-context";
 import { api, endpoints } from "@/lib/api";
 import { DISTRICTS } from "@/lib/districts";
@@ -40,21 +41,135 @@ function GoogleButton() {
 }
 
 const shell = (title, subtitle, children, footer) => (
-  <div className="mx-auto flex min-h-[70vh] max-w-6xl items-center px-5 py-12 lg:px-8">
-    <div className="grid w-full gap-10 lg:grid-cols-[1fr_1.05fr] lg:items-center">
-      <div className="hidden lg:block">
-        <p className="eyebrow mb-4">Welcome to KrishiHaat</p>
-        <h1 className="font-display text-4xl leading-tight text-forest">{title}</h1>
-        <p className="mt-5 max-w-md leading-relaxed text-muted">{subtitle}</p>
-        <div className="mt-9 overflow-hidden rounded-[1.5rem] border border-line bg-white shadow-xl">
-          <CropImage src="/images/products/rice.jpg" alt="Freshly harvested rice" className="aspect-[16/9] w-full object-cover" />
-        </div>
-      </div>
+  <div className="paper-grain relative overflow-hidden">
+    <motion.div
+      aria-hidden
+      animate={{ y: [0, 22, 0], x: [0, 12, 0] }}
+      transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+      className="pointer-events-none absolute -left-28 top-6 h-80 w-80 rounded-full bg-leaf/25 blur-3xl"
+    />
+    <motion.div
+      aria-hidden
+      animate={{ y: [0, -18, 0], x: [0, -10, 0] }}
+      transition={{ duration: 17, repeat: Infinity, ease: "easeInOut" }}
+      className="pointer-events-none absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-gold/25 blur-3xl"
+    />
+    <div className="relative mx-auto flex min-h-[82vh] max-w-7xl items-center px-4 py-12 sm:px-5 lg:px-8">
+      <div className="grid w-full gap-12 lg:grid-cols-[1.05fr_.95fr] lg:items-center">
+        <motion.div
+          initial={{ opacity: 0, x: -28 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="hidden lg:block"
+        >
+          <p className="eyebrow mb-4 flex items-center gap-2.5">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-leaf opacity-60" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-leaf" />
+            </span>
+            Welcome to KrishiHaat
+          </p>
+          <h1 className="font-display text-5xl leading-[1.08] text-forest">{title}</h1>
+          <p className="mt-5 max-w-md leading-relaxed text-muted">{subtitle}</p>
 
-      <div className="surface p-7 sm:p-9">
-        <h2 className="font-display text-2xl text-forest lg:hidden">{title}</h2>
-        {children}
-        <div className="mt-6 border-t border-line pt-5 text-center text-sm text-muted">{footer}</div>
+          <div className="relative mt-10 h-[330px]">
+            <div className="absolute inset-x-10 top-2 flex h-60 -rotate-2 flex-col justify-end overflow-hidden rounded-[2rem] bg-gradient-to-br from-forest via-leaf to-[#5a8f5e] p-6 shadow-2xl">
+              <span aria-hidden className="absolute -right-10 -top-12 h-40 w-40 rounded-full bg-white/10" />
+              <span aria-hidden className="absolute -left-8 bottom-16 h-28 w-28 rounded-full bg-gold/20" />
+              <Sprout aria-hidden size={44} className="absolute right-6 top-6 text-white/35" />
+              <p className="relative font-display text-2xl text-white">From verified farms,</p>
+              <p className="relative mt-1 text-sm text-white/75">Rajshahi to your table — planned together.</p>
+            </div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 18, rotate: -10 }}
+              animate={{ opacity: 1, y: 0, rotate: -6 }}
+              transition={{ delay: 0.35, duration: 0.5 }}
+              className="absolute -left-2 top-20 w-44"
+            >
+              <motion.div
+                animate={{ y: [0, -8, 0] }}
+                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                className="overflow-hidden rounded-2xl border-4 border-white shadow-2xl"
+              >
+                <CropImage src="/images/products/mango.jpg" alt="Himsagar mangoes" className="aspect-[4/3] w-full object-cover" />
+              </motion.div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 18, rotate: 10 }}
+              animate={{ opacity: 1, y: 0, rotate: 6 }}
+              transition={{ delay: 0.5, duration: 0.5 }}
+              className="absolute right-0 top-24 w-40"
+            >
+              <motion.div
+                animate={{ y: [0, 8, 0] }}
+                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
+                className="overflow-hidden rounded-2xl border-4 border-white shadow-2xl"
+              >
+                <CropImage src="/images/products/tomato.jpg" alt="Fresh tomatoes" className="aspect-[4/3] w-full object-cover" />
+              </motion.div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.85 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.65, duration: 0.4 }}
+              className="absolute -top-2 right-12"
+            >
+              <motion.span
+                animate={{ y: [0, -6, 0] }}
+                transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+                className="flex items-center gap-2 rounded-full bg-forest px-3.5 py-2 text-xs font-bold text-white shadow-xl"
+              >
+                <Sprout size={14} className="text-gold" /> Harvest &rsquo;26 is open
+              </motion.span>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.85 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.8, duration: 0.4 }}
+              className="absolute bottom-2 left-14"
+            >
+              <motion.span
+                animate={{ y: [0, 6, 0] }}
+                transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut", delay: 0.9 }}
+                className="flex items-center gap-2 rounded-full border border-line bg-white/95 px-3.5 py-2 text-xs font-bold text-forest shadow-xl backdrop-blur"
+              >
+                <BadgeCheck size={15} className="text-leaf" /> Verified growers only
+              </motion.span>
+            </motion.div>
+          </div>
+
+          <div className="mt-4 flex flex-wrap gap-x-7 gap-y-3 text-xs font-semibold text-muted">
+            <span className="flex items-center gap-1.5"><Truck size={15} className="text-leaf" /> Farm delivery</span>
+            <span className="flex items-center gap-1.5"><ShieldCheck size={15} className="text-leaf" /> Secure payments</span>
+            <span className="flex items-center gap-1.5"><Leaf size={15} className="text-leaf" /> Fair fixed prices</span>
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
+          className="w-full max-w-xl justify-self-center lg:max-w-none lg:justify-self-stretch"
+        >
+          <div className="rounded-[1.4rem] bg-gradient-to-br from-leaf/60 via-line to-gold/60 p-px shadow-[0_35px_80px_-40px_rgba(23,74,50,.5)]">
+            <div className="rounded-[calc(1.4rem-1px)] bg-white p-6 sm:p-9">
+              <div className="mb-6">
+                <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-forest text-white lg:hidden">
+                  <Sprout size={21} />
+                </span>
+                <p className="eyebrow mb-2 lg:hidden">Welcome to KrishiHaat</p>
+                <h2 className="font-display text-[1.75rem] leading-tight text-forest">{title}</h2>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted lg:hidden">{subtitle}</p>
+              </div>
+              {children}
+              <div className="mt-6 border-t border-line pt-5 text-center text-sm text-muted">{footer}</div>
+            </div>
+          </div>
+        </motion.div>
       </div>
     </div>
   </div>
@@ -93,8 +208,8 @@ export function LoginForm() {
       <form onSubmit={submit} className="space-y-4">
         <div>
           <label className="label" htmlFor="login-email">Email address</label>
-          <div className="relative">
-            <Mail size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
+          <div className="group relative">
+            <Mail size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted transition-colors group-focus-within:text-leaf" />
             <input id="login-email" className="field !pl-10" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
           </div>
         </div>
@@ -103,12 +218,12 @@ export function LoginForm() {
             <label className="label" htmlFor="login-password">Password</label>
             <Link href="/register" className="mb-1 text-xs text-leaf hover:underline">Need an account?</Link>
           </div>
-          <div className="relative">
-            <LockKeyhole size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
+          <div className="group relative">
+            <LockKeyhole size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted transition-colors group-focus-within:text-leaf" />
             <input id="login-password" className="field !pl-10" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
           </div>
         </div>
-        <button className="btn-primary w-full" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
+        <motion.button whileTap={{ scale: 0.98 }} className="btn-primary w-full" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</motion.button>
       </form>
 
       <div className="my-6 flex items-center gap-3 text-xs text-muted">
@@ -116,7 +231,7 @@ export function LoginForm() {
       </div>
       <GoogleButton />
 
-      <div className="mt-6 rounded-xl bg-cream p-4 text-xs leading-relaxed text-muted">
+      <div className="mt-6 rounded-xl border border-gold/25 bg-gold/10 p-4 text-xs leading-relaxed text-muted">
         <strong className="text-forest">Demo:</strong> buyer@krishihaat.test · operator1@krishihaat.test ·
         admin@krishihaat.test — password <strong className="text-forest">Demo@123</strong>
       </div>
@@ -167,8 +282,8 @@ export function RegisterForm() {
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label className="label" htmlFor="reg-name">Full name</label>
-            <div className="relative">
-              <UserRound size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
+            <div className="group relative">
+              <UserRound size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted transition-colors group-focus-within:text-leaf" />
               <input id="reg-name" className="field !pl-10" value={form.name} onChange={set("name")} required />
             </div>
           </div>
@@ -179,16 +294,16 @@ export function RegisterForm() {
         </div>
         <div>
           <label className="label" htmlFor="reg-email">Email address</label>
-          <div className="relative">
-            <Mail size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
+          <div className="group relative">
+            <Mail size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted transition-colors group-focus-within:text-leaf" />
             <input id="reg-email" className="field !pl-10" type="email" autoComplete="email" value={form.email} onChange={set("email")} required />
           </div>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label className="label" htmlFor="reg-password">Password</label>
-            <div className="relative">
-              <LockKeyhole size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
+            <div className="group relative">
+              <LockKeyhole size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted transition-colors group-focus-within:text-leaf" />
               <input id="reg-password" className="field !pl-10" type="password" minLength={8} value={form.password} onChange={set("password")} required />
             </div>
           </div>
@@ -208,7 +323,7 @@ export function RegisterForm() {
               { value: "user", label: "Buy harvests", text: "Pre-order for my home" },
               { value: "operator", label: "Sell harvests", text: "Publish my farm's batches" },
             ].map((option) => (
-              <label key={option.value} className={`cursor-pointer rounded-lg border p-3 text-sm ${form.role === option.value ? "border-leaf bg-[#eaf2ea]" : "border-line"}`}>
+              <label key={option.value} className={`cursor-pointer rounded-lg border p-3 text-sm transition-all hover:border-leaf/60 ${form.role === option.value ? "border-leaf bg-[#eaf2ea] shadow-sm" : "border-line"}`}>
                 <input type="radio" name="role" value={option.value} checked={form.role === option.value} onChange={set("role")} className="sr-only" />
                 <span className="block font-semibold text-forest">{option.label}</span>
                 <span className="mt-1 block text-xs text-muted">{option.text}</span>
@@ -224,7 +339,7 @@ export function RegisterForm() {
           </div>
         )}
 
-        <button className="btn-primary w-full" disabled={busy}>{busy ? "Creating account…" : "Create account"}</button>
+        <motion.button whileTap={{ scale: 0.98 }} className="btn-primary w-full" disabled={busy}>{busy ? "Creating account…" : "Create account"}</motion.button>
       </form>
 
       <div className="my-6 flex items-center gap-3 text-xs text-muted">

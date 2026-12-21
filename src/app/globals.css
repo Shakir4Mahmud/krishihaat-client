@@ -206,6 +206,24 @@ select.field option:disabled { color: var(--color-muted); }
   pointer-events: none;
 }
 
+/* Hero marquee + slow rotation (home). */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track { animation: marquee 32s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow { animation: spin-slow 18s linear infinite; }
+
+.hero-watermark {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(23, 74, 50, 0.13);
+}
+
 .status-note {
   background: linear-gradient(180deg, #fff, #fbfaf5);
 }

@@ -33,7 +33,7 @@ export function LatestHarvests() {
 
   return (
     <>
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 lg:gap-6">
         {data.map((batch, index) => (
           <BatchCard key={batch._id} batch={batch} index={index} />
         ))}
