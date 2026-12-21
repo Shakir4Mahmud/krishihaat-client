@@ -10,6 +10,7 @@ import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Spinner } from "@/components/ui/Spinner";
 import { CropImage } from "@/components/ui/CropImage";
+import { ImageUploadField } from "@/components/ui/ImageUploadField";
 
 const blank = { name: "", category: CROP_CATEGORIES[0], image: "", season: "", description: "", isActive: true };
 
@@ -115,9 +116,16 @@ export function AdminCrops() {
                 {CROP_CATEGORIES.map((category) => <option key={category}>{category}</option>)}
               </select>
             </div>
-            <div>
-              <label className="label" htmlFor="crop-image">Image path or URL</label>
-              <input id="crop-image" className="field" value={form.image} onChange={set("image")} placeholder="/images/products/mango.jpg" />
+            <div className="sm:col-span-2">
+              <ImageUploadField
+                id="crop-image"
+                label="Crop photo"
+                value={form.image}
+                onValueChange={(url) => setForm((current) => ({ ...current, image: url }))}
+                previewSrc={form.image}
+                placeholder="Upload a photo or paste an image URL"
+                hint="Used as the catalogue photo and default image for this crop's new batches."
+              />
             </div>
             <div>
               <label className="label" htmlFor="crop-season">Season</label>

@@ -11,6 +11,7 @@ import { bdt, longDate, shortDate } from "@/lib/format";
 import { StatCard, StatusBadge } from "@/components/dashboard/StatCard";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { Spinner } from "@/components/ui/Spinner";
+import { ImageUploadField } from "@/components/ui/ImageUploadField";
 
 const transitions = {
   open: ["dispatched", "cancelled"],
@@ -27,6 +28,7 @@ function formFromBatch(batch) {
     pricePerKg: String(batch.pricePerKg ?? ""),
     minOrderKg: String(batch.minOrderKg ?? ""),
     deliveryCharge: String(batch.deliveryCharge ?? ""),
+    image: batch.image || "",
   };
 }
 
@@ -49,6 +51,7 @@ function ManageControls({ batch, orders, summary, busy, setBusy, onConfirm, onSa
           pricePerKg: Number(form.pricePerKg),
           minOrderKg: Number(form.minOrderKg),
           deliveryCharge: Number(form.deliveryCharge),
+          image: form.image.trim(),
         },
       });
       toast.success("Batch details updated");
@@ -137,6 +140,16 @@ function ManageControls({ batch, orders, summary, busy, setBusy, onConfirm, onSa
               <label className="label" htmlFor="edit-description">Description</label>
               <textarea id="edit-description" className="field min-h-20 resize-y" value={form.description} onChange={set("description")} disabled={!canEdit} />
             </div>
+            <ImageUploadField
+              id="edit-image"
+              label="Harvest photo"
+              value={form.image}
+              onValueChange={(url) => setForm((current) => ({ ...current, image: url }))}
+              previewSrc={form.image || batch.image}
+              placeholder="/images/products/mango.jpg"
+              hint={canEdit ? "Upload a new photo to ImgBB or keep the current harvest image." : "Only open batches can change the harvest photo."}
+              disabled={!canEdit}
+            />
             <button className="btn-primary !py-2 !text-xs" disabled={busy || !canEdit}>
               {canEdit ? "Save changes" : "Only open batches can be edited"}
             </button>

@@ -10,6 +10,7 @@ import { initials, labelFor } from "@/lib/format";
 import { StatusBadge } from "@/components/dashboard/StatCard";
 import { Spinner } from "@/components/ui/Spinner";
 import { CropImage } from "@/components/ui/CropImage";
+import { ImageUploadField } from "@/components/ui/ImageUploadField";
 
 function formFromUser(user) {
   return {
@@ -89,9 +90,16 @@ function ProfileForm({ user, updateUser }) {
               {DISTRICTS.map((district) => <option key={district}>{district}</option>)}
             </select>
           </div>
-          <div>
-            <label className="label" htmlFor="profile-image">Profile image path or URL</label>
-            <input id="profile-image" className="field" value={form.image} onChange={set("image")} placeholder="/images/products/mango.jpg" />
+          <div className="sm:col-span-2">
+            <ImageUploadField
+              id="profile-image"
+              label="Profile photo"
+              value={form.image}
+              onValueChange={(url) => setForm((current) => ({ ...current, image: url }))}
+              previewSrc={form.image}
+              placeholder="Upload a photo or paste an image URL"
+              hint="Shown in the navbar, reviews and dashboards. JPG, PNG, WebP or GIF."
+            />
           </div>
         </div>
 

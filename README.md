@@ -42,7 +42,7 @@ NEXT_PUBLIC_API_URL=http://localhost:5000/api
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
 
-`NEXT_PUBLIC_SITE_URL` is only used to resolve absolute metadata URLs; set it to the deployed origin at release time. The JWT is stored in session storage by `src/lib/api.js` and sent as `Authorization: Bearer <token>`. No secret keys belong in the client; Gemini and SSLCommerz credentials stay server-only.
+`NEXT_PUBLIC_SITE_URL` is only used to resolve absolute metadata URLs; set it to the deployed origin at release time. The JWT is stored in session storage by `src/lib/api.js` and sent as `Authorization: Bearer <token>`. No secret keys belong in the client; Gemini, ImgBB, and SSLCommerz credentials stay server-only. Photo uploads are resized in the browser and posted to the API upload proxy, which returns the hosted ImgBB URL.
 
 ## Route map
 

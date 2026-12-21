@@ -9,6 +9,7 @@ import { useApi } from "@/lib/useApi";
 import { useAuth } from "@/lib/auth-context";
 import { DISTRICTS } from "@/lib/districts";
 import { Spinner } from "@/components/ui/Spinner";
+import { ImageUploadField } from "@/components/ui/ImageUploadField";
 
 const subscribe = () => () => {};
 const tomorrowSnapshot = () => new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
@@ -144,11 +145,15 @@ export function NewBatchForm() {
         </div>
       </div>
 
-      <div>
-        <label className="label" htmlFor="image">Image path or URL</label>
-        <input id="image" className="field" value={form.image} onChange={set("image")} placeholder="/images/products/mango.jpg" />
-        <p className="mt-1 text-xs text-muted">Leave blank to use the crop&apos;s default image.</p>
-      </div>
+      <ImageUploadField
+        id="image"
+        label="Harvest photo"
+        value={form.image}
+        onValueChange={(url) => setForm((current) => ({ ...current, image: url }))}
+        previewSrc={image}
+        placeholder={selectedCrop?.image || "/images/products/mango.jpg"}
+        hint="Upload a clear photo of this harvest to ImgBB, or leave blank to use the crop's default image."
+      />
 
       <div className="rounded-xl border border-line bg-cream/50 p-5">
         <div className="flex flex-wrap items-end justify-between gap-4">
