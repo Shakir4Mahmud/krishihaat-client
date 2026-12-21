@@ -81,6 +81,7 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3000
 - Client hooks that read the URL (`useSearchParams`, `usePathname`) are wrapped in `<Suspense>`.
 - Clock reads use `useSyncExternalStore` so prerendering stays deterministic.
 - `next/image` is used through a shared `CropImage` component with configured remote image patterns.
+- Seed photos live in `public/images/products` (one per crop) and `public/images/batches` (one unique photo per batch). Batch photo sources are listed in `public/images/batches/CREDITS.md`.
 
 ## Demo credentials
 
