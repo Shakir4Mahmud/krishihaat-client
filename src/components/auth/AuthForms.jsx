@@ -7,24 +7,19 @@ import { toast } from "sonner";
 import { ArrowRight, BadgeCheck, Leaf, LockKeyhole, Mail, ShieldCheck, Sprout, Truck, UserRound } from "lucide-react";
 import { motion } from "framer-motion";
 import { useAuth } from "@/lib/auth-context";
-import { api, endpoints } from "@/lib/api";
+import { api, endpoints, API_BASE } from "@/lib/api";
 import { DISTRICTS } from "@/lib/districts";
 import { CropImage } from "@/components/ui/CropImage";
 
 function GoogleButton() {
   const [busy, setBusy] = useState(false);
 
-  const start = async () => {
+  const start = () => {
     setBusy(true);
-    try {
-      const data = await api(endpoints.google);
-      if (!data?.url) throw new Error("Google sign-in is not configured yet");
-      window.location.assign(data.url);
-    } catch (error) {
-      toast.error(error.message || "Google sign-in is unavailable");
-    } finally {
-      setBusy(false);
-    }
+    // Top-level navigation: the API sets the OAuth state cookie first-party,
+    // then redirects to Google, so the callback can verify the state.
+    const target = `${API_BASE}${endpoints.google}`;
+    window.location.assign(target);
   };
 
   return (
@@ -379,7 +374,14 @@ function GoogleCallbackRunner({ code, error, message, setMessage, setFailed, sig
 
     async function finish() {
       try {
-        if (error) throw new Error("Google sign-in was cancelled");
+        if (error) {
+          const friendly = {
+            state_mismatch: "Your Google sign-in session expired before it finished. Please try again.",
+            state_not_found: "Your Google sign-in session expired before it finished. Please try again.",
+            access_denied: "Google sign-in was cancelled.",
+          }[error];
+          throw new Error(friendly || "Google sign-in could not be completed.");
+        }
         // No code is required for BetterAuth's cookie-based social callback.
         const data = await api(endpoints.session, { auth: true });
         signIn(data.token, data.user);
