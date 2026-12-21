@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -46,16 +47,30 @@ export function DashboardShell({ role, title, description, children }) {
   const router = useRouter();
   const { user, loading, isAuthenticated } = useAuth();
   const links = navigation[role] || [];
+  const wrongRole = Boolean(
+    isAuthenticated && user && role && user.role !== role && user.role !== "admin",
+  );
+  const redirectTo = loading
+    ? ""
+    : !isAuthenticated
+      ? `/login?next=${encodeURIComponent(pathname)}`
+      : wrongRole
+        ? dashboardPath(user.role)
+        : "";
+
+  // Navigation is a side effect: trigger it after render instead of calling
+  // router.replace while DashboardShell is still rendering.
+  useEffect(() => {
+    if (redirectTo) router.replace(redirectTo);
+  }, [redirectTo, router]);
 
   if (loading) return <div className="mx-auto max-w-7xl px-5 py-16"><Spinner label="Checking your session" /></div>;
 
   if (!isAuthenticated) {
-    if (typeof window !== "undefined") router.replace(`/login?next=${encodeURIComponent(pathname)}`);
     return <div className="mx-auto max-w-7xl px-5 py-16"><Spinner label="Redirecting to sign in" /></div>;
   }
 
-  if (role && user.role !== role && user.role !== "admin") {
-    if (typeof window !== "undefined") router.replace(dashboardPath(user.role));
+  if (wrongRole) {
     return <div className="mx-auto max-w-7xl px-5 py-16"><Spinner label="Redirecting to your dashboard" /></div>;
   }
 
