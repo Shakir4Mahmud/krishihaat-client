@@ -167,7 +167,11 @@ export function MockCheckout() {
       router.push(`/payment/success?tran_id=${encodeURIComponent(tranId)}&result=confirmed`);
     } catch (error) {
       submitted.current = false;
-      toast.error(error.message || "Could not confirm the simulated payment");
+      toast.error(
+        error?.message && error.message !== "Failed to fetch"
+          ? error.message
+          : "Cannot reach the payment server. Please make sure the API is running, then try again.",
+      );
     } finally {
       setBusy(false);
     }
@@ -184,6 +188,13 @@ export function MockCheckout() {
         body: new URLSearchParams({ tran_id: tranId }),
       });
       router.push(`/payment/fail?tran_id=${encodeURIComponent(tranId)}&result=failed`);
+    } catch (error) {
+      submitted.current = false;
+      toast.error(
+        error?.message && error.message !== "Failed to fetch"
+          ? error.message
+          : "Cannot reach the payment server. Please make sure the API is running, then try again.",
+      );
     } finally {
       setBusy(false);
     }
