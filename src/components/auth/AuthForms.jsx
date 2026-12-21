@@ -356,17 +356,16 @@ export function GoogleCallback() {
   const searchParams = useSearchParams();
   const { signIn } = useAuth();
   const [message, setMessage] = useState("Finishing Google sign-in…");
-  const [, setFailed] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   // The callback runs once on mount. A ref guard is unnecessary because a
   // successful sign-in navigates away immediately.
-  const code = searchParams.get("code") || "";
   const error = searchParams.get("error") || "";
 
-  return <GoogleCallbackRunner code={code} error={error} message={message} setMessage={setMessage} setFailed={setFailed} signIn={signIn} router={router} />;
+  return <GoogleCallbackRunner failed={failed} error={error} message={message} setMessage={setMessage} setFailed={setFailed} signIn={signIn} router={router} />;
 }
 
-function GoogleCallbackRunner({ code, error, message, setMessage, setFailed, signIn, router }) {
+function GoogleCallbackRunner({ failed, error, message, setMessage, setFailed, signIn, router }) {
   const ran = useRef(false);
 
   useEffect(() => {
