@@ -148,10 +148,10 @@ export function Hero() {
                 className="aspect-[4/3] w-full object-cover lg:aspect-[16/11]"
               />
               <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-2 text-[0.8rem] font-bold text-forest shadow backdrop-blur">
-                <span className="text-leaf">৳85</span> / kg · Rajshahi
+                <span className="font-display text-[0.95rem] font-bold text-leaf">৳85</span> / kg · Rajshahi
               </span>
             </div>
-            <div className="flex items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5">
+            <div className="flex items-center justify-between gap-4 px-5 py-4 sm:py-5 sm:pl-28 lg:pl-32">
               <div>
                 <p className="eyebrow">Featured this week</p>
                 <p className="mt-1 font-display text-xl text-forest">Himsagar Mango</p>
