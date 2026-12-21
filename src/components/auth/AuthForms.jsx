@@ -19,6 +19,7 @@ function GoogleButton() {
     // Top-level navigation: the API sets the OAuth state cookie first-party,
     // then redirects to Google, so the callback can verify the state.
     const target = `${API_BASE}${endpoints.google}`;
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- external API origin, not a Next.js route
     window.location.assign(target);
   };
 
