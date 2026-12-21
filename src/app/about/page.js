@@ -52,7 +52,7 @@ export default function AboutPage() {
       <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-20">
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <div className="overflow-hidden rounded-[1.5rem] border border-line bg-white">
-            <CropImage src="/images/rice.svg" alt="Golden rice harvest" className="aspect-[16/10] w-full object-cover" />
+            <CropImage src="/images/products/rice.jpg" alt="Golden rice harvest" className="aspect-[16/10] w-full object-cover" />
           </div>
           <div>
             <SectionHeading

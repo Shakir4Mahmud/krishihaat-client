@@ -146,7 +146,7 @@ export function NewBatchForm() {
 
       <div>
         <label className="label" htmlFor="image">Image path or URL</label>
-        <input id="image" className="field" value={form.image} onChange={set("image")} placeholder="/images/mango.svg" />
+        <input id="image" className="field" value={form.image} onChange={set("image")} placeholder="/images/products/mango.jpg" />
         <p className="mt-1 text-xs text-muted">Leave blank to use the crop&apos;s default image.</p>
       </div>
 

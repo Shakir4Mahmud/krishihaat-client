@@ -101,7 +101,7 @@ export function BatchDetail() {
       <div className="grid gap-9 lg:grid-cols-[1.1fr_.9fr]">
         <div>
           <div className="overflow-hidden rounded-[1.5rem] border border-line bg-white">
-            <CropImage src={batch.image || "/images/mango.svg"} alt={batch.title} className="aspect-[16/10] w-full object-cover" />
+            <CropImage src={batch.image || "/images/products/mango.jpg"} alt={batch.title} className="aspect-[16/10] w-full object-cover" />
           </div>
 
           <div className="surface mt-6 p-7">

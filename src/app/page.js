@@ -64,7 +64,7 @@ export default function HomePage() {
               </Link>
             </div>
             <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm text-muted">
-              <span><strong className="text-forest">8</strong> crop varieties</span>
+              <span><strong className="text-forest">13</strong> crop varieties</span>
               <span><strong className="text-forest">64</strong> districts covered</span>
               <span><strong className="text-forest">100%</strong> pre-ordered</span>
             </div>
@@ -74,7 +74,7 @@ export default function HomePage() {
             <div className="absolute -inset-5 rounded-[3rem] bg-[#e5eddf] blur-2xl" />
             <div className="relative overflow-hidden rounded-[2rem] border border-line bg-white shadow-[0_30px_80px_-45px_rgba(23,74,50,.7)]">
               <CropImage
-                src="/images/mango.svg"
+                src="/images/products/mango.jpg"
                 alt="Fresh Himsagar mangoes ready for pre-order"
                 className="aspect-[16/10] w-full object-cover"
               />

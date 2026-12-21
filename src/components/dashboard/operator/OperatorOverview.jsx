@@ -63,7 +63,7 @@ export function OperatorOverview() {
               const percent = batch.totalKg ? Math.round((sold / batch.totalKg) * 100) : 0;
               return (
                 <div key={batch._id} className="flex flex-wrap items-center gap-4 px-6 py-4">
-                  <CropImage src={batch.image || "/images/mango.svg"} alt="" className="h-14 w-16 rounded-lg object-cover" />
+                  <CropImage src={batch.image || "/images/products/mango.jpg"} alt="" className="h-14 w-16 rounded-lg object-cover" />
                   <div className="min-w-[12rem] flex-1">
                     <p className="text-sm font-semibold text-forest">{batch.title}</p>
                     <p className="mt-1 text-xs text-muted">

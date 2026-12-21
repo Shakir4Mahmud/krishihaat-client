@@ -54,7 +54,7 @@ export function UserOverview() {
           <div className="divide-y divide-line">
             {orders.slice(0, 5).map((order) => (
               <div key={order._id} className="flex flex-wrap items-center gap-4 px-6 py-4">
-                <CropImage src={order.image || "/images/mango.svg"} alt="" className="h-14 w-16 rounded-lg object-cover" />
+                <CropImage src={order.image || "/images/products/mango.jpg"} alt="" className="h-14 w-16 rounded-lg object-cover" />
                 <div className="min-w-[12rem] flex-1">
                   <p className="text-sm font-semibold text-forest">{order.batchTitle}</p>
                   <p className="text-xs text-muted">{order.quantityKg} kg · {shortDate(order.harvestDate)}</p>

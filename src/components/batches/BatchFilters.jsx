@@ -5,6 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { RotateCcw, Search, SlidersHorizontal } from "lucide-react";
 import { CROP_CATEGORIES } from "@/lib/constants";
 import { DISTRICTS } from "@/lib/districts";
+import { StyledSelect } from "@/components/ui/StyledSelect";
 
 export function BatchFilters() {
   const router = useRouter();
@@ -50,43 +51,44 @@ export function BatchFilters() {
         </div>
 
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:w-[38rem]">
-          <select
-            className="field"
+          <StyledSelect
+            ariaLabel="Filter by category"
             value={searchParams.get("category") || ""}
+            options={[
+              { value: "", label: "All categories" },
+              ...CROP_CATEGORIES.map((category) => ({ value: category, label: category })),
+            ]}
             onChange={(event) => pushParams((params) => {
               if (event.target.value) params.set("category", event.target.value);
               else params.delete("category");
             })}
-            aria-label="Filter by category"
-          >
-            <option value="">All categories</option>
-            {CROP_CATEGORIES.map((category) => <option key={category}>{category}</option>)}
-          </select>
+          />
 
-          <select
-            className="field"
+          <StyledSelect
+            ariaLabel="Filter by district"
             value={searchParams.get("district") || ""}
+            options={[
+              { value: "", label: "All districts" },
+              ...DISTRICTS.map((district) => ({ value: district, label: district })),
+            ]}
             onChange={(event) => pushParams((params) => {
               if (event.target.value) params.set("district", event.target.value);
               else params.delete("district");
             })}
-            aria-label="Filter by district"
-          >
-            <option value="">All districts</option>
-            {DISTRICTS.map((district) => <option key={district}>{district}</option>)}
-          </select>
+          />
 
-          <select
-            className="field col-span-2 sm:col-span-1"
+          <StyledSelect
+            className="col-span-2 sm:col-span-1"
+            ariaLabel="Sort batches"
             value={searchParams.get("sort") || "newest"}
+            options={[
+              { value: "newest", label: "Newest first" },
+              { value: "price-asc", label: "Price: low to high" },
+              { value: "price-desc", label: "Price: high to low" },
+              { value: "harvest-asc", label: "Harvest date: soonest" },
+            ]}
             onChange={(event) => pushParams((params) => params.set("sort", event.target.value))}
-            aria-label="Sort batches"
-          >
-            <option value="newest">Newest first</option>
-            <option value="price-asc">Price: low to high</option>
-            <option value="price-desc">Price: high to low</option>
-            <option value="harvest-asc">Harvest date: soonest</option>
-          </select>
+          />
         </div>
       </div>
 

@@ -58,7 +58,7 @@ export function AdminBatches() {
                   <tr key={batch._id} className="hover:bg-cream/40">
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
-                        <CropImage src={batch.image || "/images/mango.svg"} alt="" className="h-11 w-12 rounded-lg object-cover" />
+                        <CropImage src={batch.image || "/images/products/mango.jpg"} alt="" className="h-11 w-12 rounded-lg object-cover" />
                         <div>
                           <p className="font-semibold text-forest">{batch.title}</p>
                           <p className="mt-0.5 text-xs text-muted">{labelFor(batch.category)} · {batch.district}</p>

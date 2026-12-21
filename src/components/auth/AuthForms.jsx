@@ -47,7 +47,7 @@ const shell = (title, subtitle, children, footer) => (
         <h1 className="font-display text-4xl leading-tight text-forest">{title}</h1>
         <p className="mt-5 max-w-md leading-relaxed text-muted">{subtitle}</p>
         <div className="mt-9 overflow-hidden rounded-[1.5rem] border border-line bg-white shadow-xl">
-          <CropImage src="/images/rice.svg" alt="Rice harvest illustration" className="aspect-[16/9] w-full object-cover" />
+          <CropImage src="/images/products/rice.jpg" alt="Freshly harvested rice" className="aspect-[16/9] w-full object-cover" />
         </div>
       </div>
 

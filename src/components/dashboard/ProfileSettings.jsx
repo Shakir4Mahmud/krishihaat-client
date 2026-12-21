@@ -91,7 +91,7 @@ function ProfileForm({ user, updateUser }) {
           </div>
           <div>
             <label className="label" htmlFor="profile-image">Profile image path or URL</label>
-            <input id="profile-image" className="field" value={form.image} onChange={set("image")} placeholder="/images/mango.svg" />
+            <input id="profile-image" className="field" value={form.image} onChange={set("image")} placeholder="/images/products/mango.jpg" />
           </div>
         </div>
 

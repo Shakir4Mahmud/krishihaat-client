@@ -112,6 +112,31 @@ body {
 }
 .field:disabled { background: #f1f2ed; color: var(--color-muted); }
 
+/* Native selects (forms): custom chevron + themed dropdown interior where the browser allows it. */
+select.field {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.4rem;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%232f6b45' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 14px;
+}
+select.field option {
+  background: #fff;
+  color: var(--color-ink);
+  padding: 0.55rem 0.8rem;
+  font-size: 0.9rem;
+}
+select.field option:hover { background: var(--color-cream); }
+select.field option:checked {
+  background: #eaf2ea linear-gradient(0deg, #eaf2ea, #eaf2ea);
+  color: var(--color-forest);
+  font-weight: 600;
+}
+select.field option:disabled { color: var(--color-muted); }
+
 .label {
   display: block;
   margin-bottom: 0.35rem;

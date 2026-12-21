@@ -117,7 +117,7 @@ export function AdminCrops() {
             </div>
             <div>
               <label className="label" htmlFor="crop-image">Image path or URL</label>
-              <input id="crop-image" className="field" value={form.image} onChange={set("image")} placeholder="/images/mango.svg" />
+              <input id="crop-image" className="field" value={form.image} onChange={set("image")} placeholder="/images/products/mango.jpg" />
             </div>
             <div>
               <label className="label" htmlFor="crop-season">Season</label>

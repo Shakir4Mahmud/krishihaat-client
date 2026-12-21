@@ -4,7 +4,7 @@ import Image from "next/image";
 export function CropImage({ src, alt = "", className = "", width = 640, height = 400, ...rest }) {
   return (
     <Image
-      src={src || "/images/mango.svg"}
+      src={src || "/images/products/mango.jpg"}
       alt={alt}
       width={width}
       height={height}

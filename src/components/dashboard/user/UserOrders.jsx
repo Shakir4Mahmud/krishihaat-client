@@ -77,7 +77,7 @@ export function UserOrders() {
           {orders.map((order) => (
             <article key={order._id} className="surface p-5 sm:p-6">
               <div className="flex flex-wrap items-start gap-4">
-                <CropImage src={order.image || "/images/mango.svg"} alt="" className="h-20 w-24 rounded-xl object-cover" />
+                <CropImage src={order.image || "/images/products/mango.jpg"} alt="" className="h-20 w-24 rounded-xl object-cover" />
                 <div className="min-w-[14rem] flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <h2 className="font-display text-lg text-forest">{order.batchTitle}</h2>
