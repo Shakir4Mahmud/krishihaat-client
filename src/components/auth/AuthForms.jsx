@@ -85,7 +85,7 @@ const shell = (title, subtitle, children, footer) => (
               initial={{ opacity: 0, y: 18, rotate: -10 }}
               animate={{ opacity: 1, y: 0, rotate: -6 }}
               transition={{ delay: 0.35, duration: 0.5 }}
-              className="absolute -left-2 top-20 w-44"
+              className="absolute -left-4 top-6 w-44"
             >
               <motion.div
                 animate={{ y: [0, -8, 0] }}

@@ -147,7 +147,7 @@ export function Hero() {
                 alt="Fresh Himsagar mangoes ready for pre-order"
                 className="aspect-[4/3] w-full object-cover lg:aspect-[16/11]"
               />
-              <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-xs font-bold text-forest shadow backdrop-blur">
+              <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-2 text-[0.8rem] font-bold text-forest shadow backdrop-blur">
                 <span className="text-leaf">৳85</span> / kg · Rajshahi
               </span>
             </div>
@@ -161,7 +161,7 @@ export function Hero() {
             </div>
           </div>
 
-          <div aria-hidden className="absolute -right-3 -top-10 hidden h-24 w-24 sm:block lg:-right-8">
+          <div aria-hidden className="absolute -right-2 -top-12 z-20 hidden h-24 w-24 sm:block lg:-right-6">
             <svg viewBox="0 0 100 100" className="animate-spin-slow h-full w-full">
               <defs>
                 <path id="hero-ring" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
@@ -223,12 +223,12 @@ export function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.9, duration: 0.5 }}
-            className="absolute -bottom-9 -left-3 hidden sm:block lg:-left-12"
+            className="absolute -bottom-12 -left-4 hidden sm:block lg:-left-14"
           >
             <motion.div
               animate={{ y: [0, 8, 0] }}
               transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
-              className="w-36 -rotate-6 overflow-hidden rounded-2xl border-4 border-white shadow-2xl lg:w-44"
+              className="w-36 -rotate-6 overflow-hidden rounded-2xl border-4 border-white shadow-2xl lg:w-40"
             >
               <CropImage src="/images/products/tomato.jpg" alt="Freshly picked tomatoes" className="aspect-[4/3] w-full object-cover" />
             </motion.div>
