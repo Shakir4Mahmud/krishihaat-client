@@ -1,8 +1,11 @@
+"use client";
+
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { Logo } from "./Logo";
 import { CurrentYear } from "./CurrentYear";
 import { CROP_CATEGORIES } from "@/lib/constants";
+import { useLanguage } from "@/lib/language-context";
 
 function SocialLogo({ kind, size = 16 }) {
   const common = { width: size, height: size, viewBox: "0 0 24 24", "aria-hidden": true };
@@ -38,14 +41,15 @@ function SocialLogo({ kind, size = 16 }) {
 }
 
 export function Footer() {
+  const { t } = useLanguage();
   return (
     <footer className="mt-auto bg-forest text-white/80">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
         <div>
           <Logo light />
-          <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/60">
-            A fairer route from field to home. Pre-order the harvest you love, straight from the people who grow it.
-          </p>
+<p className="mt-5 max-w-xs text-sm leading-relaxed text-white/60">
+  {t("footer.tagline")}
+</p>
           <div className="mt-6 flex gap-3">
             <a href="https://x.com" target="_blank" rel="noreferrer" aria-label="X" className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 transition hover:bg-white/20 hover:text-white"><SocialLogo kind="x" /></a>
             <a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook" className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 transition hover:bg-white/20 hover:text-white"><SocialLogo kind="facebook" /></a>

@@ -12,9 +12,27 @@
   --font-sans: "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
 }
 
-html {
-  scroll-behavior: smooth;
+.dark {
+  --color-forest: #8ec5a3;
+  --color-leaf: #6fb386;
+  --color-cream: #0f1a14;
+  --color-gold: #e0b85a;
+  --color-ink: #e6efe8;
+  --color-muted: #9aa89e;
+  --color-line: #2a3a30;
 }
+
+.dark body {
+  background:
+    radial-gradient(1200px 500px at 10% -10%, rgba(47, 107, 69, 0.18), transparent 60%),
+    radial-gradient(900px 420px at 90% 0%, rgba(214, 155, 45, 0.12), transparent 55%),
+    var(--color-cream);
+}
+
+.dark .surface { background: #162219; }
+.dark .field { background: #1a2a20; color: var(--color-ink); }
+.dark .btn-ghost { background: rgba(255,255,255,0.06); }
+.dark select.field option { background: #1a2a20; color: var(--color-ink); }
 
 body {
   background:

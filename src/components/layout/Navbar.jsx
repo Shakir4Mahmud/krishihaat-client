@@ -7,22 +7,26 @@ import { ChevronDown, LayoutDashboard, LogOut, Menu, Sparkles, X } from "lucide-
 import { toast } from "sonner";
 import { Logo } from "./Logo";
 import { useAuth } from "@/lib/auth-context";
+import { useLanguage } from "@/lib/language-context";
+import { useTheme } from "@/lib/theme-context";
 import { initials } from "@/lib/format";
 import { CropImage } from "@/components/ui/CropImage";
-
-const links = [
-  { href: "/", label: "Home" },
-  { href: "/batches", label: "Harvest Batches" },
-  { href: "/ai", label: "AI Assistant" },
-  { href: "/about", label: "About" },
-];
 
 export function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
   const { user, isAuthenticated, signOut } = useAuth();
+  const { t, toggle: toggleLang } = useLanguage();
+  const { theme, toggle: toggleTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const links = [
+    { href: "/", label: t("nav.home") },
+    { href: "/batches", label: t("nav.batches") },
+    { href: "/ai", label: t("nav.ai") },
+    { href: "/about", label: t("nav.about") },
+  ];
 
   const isActive = (href) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -57,7 +61,13 @@ export function Navbar() {
         </div>
 
         <div className="hidden items-center gap-3 md:flex">
-          {isAuthenticated ? (
+  <button onClick={toggleTheme} className="btn-ghost !px-3 !py-2" aria-label="Toggle theme">
+    {theme === "dark" ? "☀" : "☾"}
+  </button>
+  <button onClick={toggleLang} className="btn-ghost !px-3 !py-2">
+    {t("lang.toggle")}
+  </button>
+  {isAuthenticated ? (
             <div className="relative">
               <button
                 onClick={() => setMenuOpen((value) => !value)}
@@ -98,8 +108,8 @@ export function Navbar() {
             </div>
           ) : (
             <>
-              <Link href="/login" className="btn-ghost !px-5">Login</Link>
-              <Link href="/register" className="btn-primary !px-5">Register</Link>
+<Link href="/login" className="btn-ghost !px-5">{t("nav.login")}</Link>
+<Link href="/register" className="btn-primary !px-5">{t("nav.register")}</Link>
             </>
           )}
         </div>
@@ -136,10 +146,14 @@ export function Navbar() {
                 </>
               ) : (
                 <>
-                  <Link href="/login" className="btn-ghost flex-1" onClick={() => setMobileOpen(false)}>Login</Link>
-                  <Link href="/register" className="btn-primary flex-1" onClick={() => setMobileOpen(false)}>Register</Link>
+                  <Link href="/login" className="btn-ghost flex-1" onClick={() => setMobileOpen(false)}>{t("nav.login")}</Link>
+                  <Link href="/register" className="btn-primary flex-1" onClick={() => setMobileOpen(false)}>{t("nav.register")}</Link>
                 </>
               )}
+            </div>
+            <div className="mt-3 flex gap-2">
+              <button className="btn-ghost" onClick={toggleTheme}>{theme === "dark" ? "☀ Light" : "☾ Dark"}</button>
+              <button className="btn-ghost" onClick={toggleLang}>{t("lang.toggle")}</button>
             </div>
             <p className="mt-4 flex items-center gap-2 text-xs text-muted"><Sparkles size={14} /> Fresh from the field, fair for the farmer.</p>
           </div>

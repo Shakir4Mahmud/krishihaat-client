@@ -300,8 +300,21 @@ export function RegisterForm() {
             <label className="label" htmlFor="reg-password">Password</label>
             <div className="group relative">
               <LockKeyhole size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted transition-colors group-focus-within:text-leaf" />
-              <input id="reg-password" className="field !pl-10" type="password" minLength={8} value={form.password} onChange={set("password")} required />
+              <input id="reg-password" className="field !pl-10" type="password" minLength={6} value={form.password} onChange={set("password")} required />
             </div>
+            {form.password.length > 0 && (
+              <ul className="mt-1.5 space-y-0.5 text-xs">
+                <li className={form.password.length >= 6 ? "text-leaf" : "text-rose-600"}>
+                  {form.password.length >= 6 ? "✓" : "✗"} At least 6 characters
+                </li>
+                <li className={/[A-Z]/.test(form.password) ? "text-leaf" : "text-rose-600"}>
+                  {/[A-Z]/.test(form.password) ? "✓" : "✗"} One uppercase letter
+                </li>
+                <li className={/[a-z]/.test(form.password) ? "text-leaf" : "text-rose-600"}>
+                  {/[a-z]/.test(form.password) ? "✓" : "✗"} One lowercase letter
+                </li>
+              </ul>
+            )}
           </div>
           <div>
             <label className="label" htmlFor="reg-district">District</label>

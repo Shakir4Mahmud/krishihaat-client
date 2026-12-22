@@ -16,17 +16,22 @@ import { LatestHarvests, LatestHarvestsFallback } from "@/components/home/Latest
 const steps = [
   {
     icon: Sprout,
-    title: "Pick a harvest",
+    title: "Choose a harvest",
     text: "Browse open batches with the farm, district and harvest date up front.",
   },
   {
     icon: Wallet,
-    title: "Pre-order your share",
-    text: "Reserve by the kilo and pay securely. The price is locked before harvest.",
+    title: "Pre-order in kg",
+    text: "Reserve by the kilo and lock the price before harvest.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Pay securely",
+    text: "Complete payment through SSLCommerz in BDT.",
   },
   {
     icon: Truck,
-    title: "Receive it fresh",
+    title: "Get it delivered after harvest",
     text: "Your operator dispatches the batch and you track it to your door.",
   },
 ];
@@ -49,7 +54,7 @@ export default function HomePage() {
           description="A short, transparent path that helps farmers plan and families eat well."
           align="center"
         />
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {steps.map(({ icon: Icon, title, text }, index) => (
             <div key={title} className="step-card surface relative p-7">
               <span className="absolute right-5 top-5 font-display text-4xl text-line">0{index + 1}</span>

@@ -100,9 +100,9 @@ export function Hero() {
             <Link href="/batches" className="btn-primary group !px-7 !py-3">
               Explore harvests <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
             </Link>
-            <Link href="/about" className="btn-secondary !px-7 !py-3">
-              How it works
-            </Link>
+<Link href="/register" className="btn-secondary !px-7 !py-3">
+  Sell your harvest
+</Link>
           </motion.div>
 
           <motion.div variants={item} className="mt-9 flex items-center gap-3.5">

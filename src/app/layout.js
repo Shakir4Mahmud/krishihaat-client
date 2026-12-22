@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import "./globals.css";
 import { AuthProvider } from "@/lib/auth-context";
+import { LanguageProvider } from "@/lib/language-context";
+import { ThemeProvider } from "@/lib/theme-context";
 import { Toaster } from "sonner";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -44,14 +46,18 @@ export default function RootLayout({ children }) {
     <html lang="en" className="h-full antialiased">
       <body className="min-h-full flex flex-col">
         <a href="#main-content" className="skip-link">Skip to content</a>
-        <AuthProvider>
-          <Suspense fallback={<div className="h-16 border-b border-line bg-white/80" />}>
-            <Navbar />
-          </Suspense>
-          <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
-          <Footer />
-          <Toaster richColors position="top-center" closeButton />
-        </AuthProvider>
+<AuthProvider>
+  <ThemeProvider>
+    <LanguageProvider>
+      <Suspense fallback={<div className="h-16 border-b border-line bg-white/80" />}>
+        <Navbar />
+      </Suspense>
+      <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
+      <Footer />
+      <Toaster richColors position="top-center" closeButton />
+    </LanguageProvider>
+  </ThemeProvider>
+</AuthProvider>
       </body>
     </html>
   );
