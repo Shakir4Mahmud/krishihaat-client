@@ -182,7 +182,9 @@ export function MockCheckout() {
         val_id: "SIMULATED",
         card_type: "SANDBOX",
       });
-      router.push(`/payment/success?tran_id=${encodeURIComponent(tranId)}&result=confirmed`);
+      // After card confirmation, go straight to the buyer's orders instead of
+      // rendering a separate confirmation page.
+      router.push("/dashboard/user/orders");
     } catch (error) {
       submitted.current = false;
       toast.error(
