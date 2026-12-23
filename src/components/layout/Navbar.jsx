@@ -108,8 +108,8 @@ export function Navbar() {
             </div>
           ) : (
             <>
-<Link href="/login" className="btn-ghost !px-5">{t("nav.login")}</Link>
-<Link href="/register" className="btn-primary !px-5">{t("nav.register")}</Link>
+              <Link href="/login" className="btn-ghost !px-5">{t("nav.login")}</Link>
+              <Link href="/register" className="btn-primary !px-5">{t("nav.register")}</Link>
             </>
           )}
         </div>
