@@ -1,18 +1,30 @@
+"use client";
+
+import { motion } from "framer-motion";
 import { badgeClass, labelFor } from "@/lib/format";
 
 export function StatCard({ label, value, hint, icon: Icon, tone = "leaf" }) {
-  const toneClass = tone === "gold" ? "bg-[#fbf1dc] text-[#a87718]" : "bg-[#eaf2ea] text-leaf";
+  let toneClass = "bg-leaf/15 text-leaf";
+  if (tone === "gold") {
+    toneClass = "bg-gold/25 text-forest";
+  }
+
   return (
-    <div className="surface p-5">
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <p className="text-xs text-muted">{label}</p>
-          <p className="mt-2 font-display text-2xl font-bold text-forest">{value}</p>
-          {hint && <p className="mt-1 text-xs text-muted">{hint}</p>}
-        </div>
-        {Icon && <span className={`flex h-10 w-10 items-center justify-center rounded-full ${toneClass}`}><Icon size={19} /></span>}
-      </div>
-    </div>
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      animate={{ opacity: 1, y: 0 }}
+      whileHover={{ y: -6 }}
+      className="surface h-full !rounded-3xl p-6 hover:shadow-2xl"
+    >
+      {Icon && (
+        <span className={`flex h-12 w-12 items-center justify-center rounded-2xl ${toneClass}`}>
+          <Icon size={22} />
+        </span>
+      )}
+      <p className="mt-5 text-sm text-muted">{label}</p>
+      <p className="mt-1 font-display text-4xl font-bold text-forest">{value}</p>
+      {hint && <p className="mt-1 text-xs text-muted">{hint}</p>}
+    </motion.div>
   );
 }
 

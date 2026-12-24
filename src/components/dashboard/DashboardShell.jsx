@@ -1,10 +1,14 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { motion } from "framer-motion";
+import { CropImage } from "@/components/ui/CropImage";
 import { usePathname, useRouter } from "next/navigation";
 import {
   BadgeCheck,
+  Home,
+  PanelLeft,
   Boxes,
   ClipboardList,
   CreditCard,
@@ -47,6 +51,7 @@ export function DashboardShell({ role, title, description, children }) {
   const router = useRouter();
   const { user, loading, isAuthenticated } = useAuth();
   const links = navigation[role] || [];
+  const [sidebarOpen, setSidebarOpen] = useState(true);
   const wrongRole = Boolean(
     isAuthenticated && user && role && user.role !== role && user.role !== "admin",
   );
@@ -78,23 +83,23 @@ export function DashboardShell({ role, title, description, children }) {
     link.exact ? pathname === link.href : pathname.startsWith(link.href);
 
   return (
-    <div className="mx-auto max-w-7xl px-5 py-10 lg:px-8 lg:py-12">
-      <div className="grid gap-8 lg:grid-cols-[15rem_1fr]">
-        <aside className="lg:sticky lg:top-24 lg:self-start">
-          <div className="surface overflow-hidden p-2">
-            <div className="border-b border-line px-4 py-4">
-              <p className="eyebrow">{labelFor(role || user.role)} space</p>
+    <div className="w-full px-4 py-6 lg:px-8">
+      <div className="flex flex-col gap-6 lg:flex-row">
+        <aside className={`${sidebarOpen ? "block" : "hidden"} shrink-0 lg:sticky lg:top-24 lg:w-64 lg:self-start`}>
+          <div className="overflow-hidden rounded-3xl bg-[#07130e] p-3 text-white shadow-2xl">
+            <div className="border-b border-white/10 px-3 py-4">
+              <p className="text-xs font-bold text-[#d4ee7a]">{labelFor(role || user.role)} space</p>
               <div className="mt-3 flex items-center gap-3">
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-leaf text-sm font-bold text-white">
                   {initials(user.name)}
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-forest">{user.name}</p>
+                  <p className="truncate text-sm font-semibold text-white">{user.name}</p>
                   <span className={`badge mt-1 ${badgeClass(user.role)}`}>{labelFor(user.role)}</span>
                 </div>
               </div>
               {user.role === "operator" && (
-                <p className="mt-3 flex items-center gap-1.5 text-xs text-muted">
+                <p className="mt-3 flex items-center gap-1.5 text-xs text-white/60">
                   <BadgeCheck size={13} className={user.isVerified ? "text-leaf" : "text-amber-500"} />
                   {user.isVerified ? "Verified grower" : "Pending verification"}
                 </p>
@@ -109,8 +114,8 @@ export function DashboardShell({ role, title, description, children }) {
                   aria-current={isActive({ href, exact }) ? "page" : undefined}
                   className={`flex items-center gap-3 rounded-lg px-4 py-2.5 text-sm font-medium transition ${
                     isActive({ href, exact })
-                      ? "bg-forest text-white"
-                      : "text-muted hover:bg-cream hover:text-forest"
+                      ? "bg-[#d4ee7a] text-[#07130e]"
+                      : "text-white/70 hover:translate-x-1 hover:bg-white/10"
                   }`}
                 >
                   <Icon size={17} /> {label}
@@ -119,24 +124,42 @@ export function DashboardShell({ role, title, description, children }) {
               <Link
                 href="/dashboard/profile"
                 aria-current={pathname === "/dashboard/profile" ? "page" : undefined}
-                className={`mt-2 flex items-center gap-3 border-t border-line px-4 pt-4 text-sm font-medium transition ${pathname === "/dashboard/profile" ? "text-leaf" : "text-muted hover:text-forest"}`}
+                className={`mt-2 flex items-center gap-3 border-t border-white/10 px-4 pt-4 pb-2 text-sm font-medium transition ${pathname === "/dashboard/profile" ? "text-[#d4ee7a]" : "text-white/70 hover:text-white"}`}
               >
                 <Settings size={17} /> My profile
               </Link>
             </nav>
           </div>
-          <div className="mt-4 rounded-xl bg-[#eaf2ea] p-4 text-xs leading-relaxed text-leaf">
-            <ShieldCheck size={16} className="mb-2" />
-            Each dashboard checks your JWT and role again on the server before returning data.
-          </div>
         </aside>
 
-        <section className="min-w-0">
-          <header className="mb-7">
-            <p className="eyebrow">Dashboard</p>
-            <h1 className="mt-2 font-display text-3xl text-forest">{title}</h1>
-            {description && <p className="mt-2 text-sm text-muted">{description}</p>}
-          </header>
+        <section className="min-w-0 flex-1">
+          <div className="surface mb-6 flex items-center justify-between gap-3 !rounded-2xl px-4 py-3">
+            <button onClick={() => setSidebarOpen(!sidebarOpen)} className="btn-ghost !px-3 !py-2" aria-label="Show or hide sidebar">
+              <PanelLeft size={18} />
+            </button>
+            <div className="flex items-center gap-3">
+              <Link href="/" className="btn-ghost !px-3 !py-2" aria-label="Back to home">
+                <Home size={18} />
+              </Link>
+              {user.image ? (
+                <CropImage src={user.image} alt={user.name} className="h-10 w-10 rounded-full object-cover" />
+              ) : (
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-leaf text-sm font-bold text-white">{initials(user.name)}</span>
+              )}
+              <div className="hidden sm:block">
+                <p className="text-sm font-bold text-forest">{user.name}</p>
+                <p className="text-xs text-muted">{labelFor(user.role)}</p>
+              </div>
+            </div>
+          </div>
+          <motion.header
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mb-7 rounded-3xl bg-gradient-to-r from-[#07130e] to-[#1f6b3a] p-8 text-white"
+          >
+            <h1 className="font-display text-4xl font-bold">{title}</h1>
+            {description && <p className="mt-2 text-white/75">{description}</p>}
+          </motion.header>
           {children}
         </section>
       </div>
