@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { BadgeCheck, Leaf, ShieldCheck, Sprout, Truck, Wallet } from "lucide-react";
+import { Reveal } from "@/components/ui/Reveal";
 import { Hero } from "@/components/home/Hero";
 import { LatestHarvests, LatestHarvestsFallback } from "@/components/home/LatestHarvests";
 
@@ -38,62 +39,75 @@ export default function HomePage() {
     <div>
       <Hero />
 
-      <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 className="section-title">Fresh from the field</h2>
-          <Link href="/batches" className="btn-secondary">See all batches</Link>
-        </div>
-        <div className="mt-10">
+      <section className="mx-auto max-w-7xl px-5 py-24 lg:px-8">
+        <Reveal>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 className="section-title">Fresh from the field</h2>
+            <Link href="/batches" className="btn-secondary !rounded-full">See all batches</Link>
+          </div>
+        </Reveal>
+        <div className="mt-12">
           <Suspense fallback={<LatestHarvestsFallback />}>
             <LatestHarvests />
           </Suspense>
         </div>
       </section>
 
-      <section className="bg-[#143d27] text-white">
-        <div className="mx-auto max-w-7xl px-5 py-16 lg:px-8">
+      <section className="bg-[#07130e] text-white">
+        <div className="mx-auto max-w-7xl px-5 py-24 lg:px-8">
           <h2 className="section-title !text-white">Four steps from field to home</h2>
-          <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((step, index) => {
               const Icon = step.icon;
               const number = index + 1;
+              const delay = index * 0.15;
 
               return (
-                <div key={step.title} className="border-t-4 border-[#f2a900] pt-5">
-                  <Icon size={32} className="text-[#f2a900]" />
-                  <h3 className="mt-4 font-display text-2xl font-bold">{number}. {step.title}</h3>
-                  <p className="mt-2 text-white/75">{step.text}</p>
-                </div>
+                <Reveal key={step.title} delay={delay}>
+                  <div className="h-full rounded-3xl border border-white/15 p-7 transition duration-300 hover:-translate-y-2 hover:border-[#d4ee7a] hover:bg-white/5">
+                    <p className="font-display text-7xl font-bold text-[#d4ee7a]">{number}</p>
+                    <Icon size={28} className="mt-8" />
+                    <h3 className="mt-4 font-display text-2xl font-bold">{step.title}</h3>
+                    <p className="mt-2 text-white/70">{step.text}</p>
+                  </div>
+                </Reveal>
               );
             })}
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8">
+      <section className="mx-auto max-w-7xl px-5 py-24 lg:px-8">
         <h2 className="section-title">A better deal on both sides</h2>
-        <div className="mt-10 grid gap-6 sm:grid-cols-3">
-          {promises.map((promise) => {
+        <div className="mt-12 grid gap-5 sm:grid-cols-3">
+          {promises.map((promise, index) => {
             const Icon = promise.icon;
+            const delay = index * 0.15;
 
             return (
-              <div key={promise.title} className="surface p-7">
-                <Icon size={28} className="text-jam" />
-                <h3 className="mt-4 font-display text-xl font-bold text-forest">{promise.title}</h3>
-                <p className="mt-2 text-muted">{promise.text}</p>
-              </div>
+              <Reveal key={promise.title} delay={delay}>
+                <div className="surface h-full !rounded-3xl p-8 transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
+                  <Icon size={36} className="text-leaf" />
+                  <h3 className="mt-6 font-display text-2xl font-bold text-forest">{promise.title}</h3>
+                  <p className="mt-3 text-muted">{promise.text}</p>
+                </div>
+              </Reveal>
             );
           })}
         </div>
       </section>
 
-      <section className="bg-[#f2a900] px-5 py-16 text-center text-[#17261c]">
-        <h2 className="section-title !text-[#17261c]">Join this season</h2>
-        <p className="mx-auto mt-3 max-w-xl">Create a free account and follow every order until delivery.</p>
-        <div className="mt-7 flex flex-wrap justify-center gap-3">
-          <Link href="/register" className="rounded-lg bg-[#4a1f4e] px-7 py-3 font-bold text-white">Join KrishiHaat</Link>
-          <Link href="/ai" className="rounded-lg border-2 border-[#17261c] px-7 py-3 font-bold">Ask the AI assistant</Link>
-        </div>
+      <section className="px-5 pb-24 lg:px-8">
+        <Reveal>
+          <div className="mx-auto max-w-7xl rounded-[2.5rem] bg-[#d4ee7a] px-6 py-20 text-center text-[#07130e]">
+            <h2 className="font-display text-5xl font-bold lg:text-7xl">Join this season.</h2>
+            <p className="mx-auto mt-4 max-w-xl">Create a free account and follow every order until delivery.</p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <Link href="/register" className="rounded-full bg-[#07130e] px-8 py-4 font-bold text-white">Join KrishiHaat</Link>
+              <Link href="/ai" className="rounded-full border-2 border-[#07130e] px-8 py-4 font-bold">Ask the AI assistant</Link>
+            </div>
+          </div>
+        </Reveal>
       </section>
     </div>
   );

@@ -43,7 +43,7 @@ function SocialLogo({ kind, size = 16 }) {
 export function Footer() {
   const { t } = useLanguage();
   return (
-    <footer className="mt-auto bg-forest text-white/80">
+   <footer className="mt-auto overflow-hidden bg-[#07130e] text-white/80">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
         <div>
           <Logo light />
@@ -98,6 +98,9 @@ export function Footer() {
           <p>Built for farmers, families and the season ahead.</p>
         </div>
       </div>
+      <p aria-hidden="true" className="select-none text-center font-display text-[19vw] font-bold leading-none text-[#d4ee7a]/15">
+  KrishiHaat
+</p>
     </footer>
   );
 }
