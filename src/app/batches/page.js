@@ -8,19 +8,23 @@ export const metadata = {
 
 export default function BatchesPage() {
   return (
-    <div className="mx-auto max-w-7xl px-5 py-12 lg:px-8 lg:py-16">
-      <div className="mb-10">
-        <p className="eyebrow mb-3">The market</p>
-        <h1 className="section-title">Harvest batches open for pre-order</h1>
-        <p className="mt-4 max-w-2xl text-muted">
-          Every batch is offered by a verified grower group. Search by name, refine by
-          district, and sort by the price or harvest date that suits you.
-        </p>
+    <div>
+      <div className="bg-[#07130e] text-white">
+        <div className="mx-auto max-w-7xl px-5 py-20 lg:px-8">
+          <h1 className="font-display text-5xl font-bold lg:text-7xl">
+            Open harvests, <span className="text-[#d4ee7a]">ready to book.</span>
+          </h1>
+          <p className="mt-4 max-w-2xl text-white/75">
+            Search by name, choose a district, and sort by price or harvest date.
+          </p>
+        </div>
       </div>
 
-      <Suspense fallback={<BatchesFallback />}>
-        <BatchesView />
-      </Suspense>
+      <div className="mx-auto max-w-7xl px-5 py-12 lg:px-8">
+        <Suspense fallback={<BatchesFallback />}>
+          <BatchesView />
+        </Suspense>
+      </div>
     </div>
   );
 }

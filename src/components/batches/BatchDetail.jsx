@@ -100,17 +100,17 @@ export function BatchDetail() {
 
       <div className="grid gap-9 lg:grid-cols-[1.1fr_.9fr]">
         <div>
-          <div className="overflow-hidden rounded-[1.5rem] border border-line bg-white">
-            <CropImage src={batch.image || "/images/products/mango.jpg"} alt={batch.title} className="aspect-[16/10] w-full object-cover" />
+          <div className="overflow-hidden rounded-[2rem] shadow-2xl">
+            <CropImage src={batch.image || "/images/products/mango.jpg"} alt={batch.title} className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-105" />
           </div>
 
-          <div className="surface mt-6 p-7">
+          <div className="surface mt-6 !rounded-3xl p-7">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="badge bg-[#eaf2ea] text-leaf">{batch.category}</span>
+              <span className="badge bg-gold/25 text-forest">{batch.category}</span>
               <span className={`badge ${badgeClass(batch.status)}`}>{labelFor(batch.status)}</span>
               <span className="text-xs text-muted">Batch ID · {String(batch._id).slice(-8)}</span>
             </div>
-            <h1 className="mt-4 font-display text-3xl leading-tight text-forest">{batch.title}</h1>
+            <h1 className="mt-4 font-display text-4xl font-bold leading-tight text-forest lg:text-5xl">{batch.title}</h1>
             <p className="mt-4 leading-relaxed text-muted">
               {batch.description || "A carefully tended harvest reserved before it leaves the field."}
             </p>
@@ -122,7 +122,7 @@ export function BatchDetail() {
                 { icon: CalendarDays, label: "Harvest date", value: longDate(batch.harvestDate) },
                 { icon: Scale, label: "Still available", value: `${batch.availableKg} kg of ${batch.totalKg} kg` },
               ].map(({ icon: Icon, label, value }) => (
-                <div key={label} className="flex gap-3 rounded-xl bg-cream p-4">
+                <div key={label} className="flex gap-3 rounded-2xl bg-cream p-4 transition hover:-translate-y-1">
                   <Icon size={18} className="mt-0.5 shrink-0 text-leaf" />
                   <div>
                     <p className="text-xs text-muted">{label}</p>
@@ -135,7 +135,7 @@ export function BatchDetail() {
         </div>
 
         <div>
-          <form onSubmit={handleSubmit} className="surface sticky top-24 p-7">
+          <form onSubmit={handleSubmit} className="surface sticky top-24 !rounded-3xl !border-2 !border-leaf p-7 shadow-2xl">
             <p className="eyebrow">Reserve your share</p>
             <div className="mt-3 flex items-end justify-between gap-4 border-b border-line pb-5">
               <div>
@@ -210,7 +210,7 @@ export function BatchDetail() {
                   <span className="font-display text-xl font-bold text-forest">{bdt(estimated)}</span>
                 </div>
 
-                <button className="btn-primary w-full" disabled={submitting}>
+                <button className="btn-primary w-full !rounded-full !py-4" disabled={submitting}>
                   {submitting ? "Reserving…" : "Pre-order & pay"}
                 </button>
                 <p className="flex items-center justify-center gap-2 text-xs text-muted">

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
-import { ArrowRight, BadgeCheck, Leaf, LockKeyhole, Mail, ShieldCheck, Sprout, Truck, UserRound } from "lucide-react";
+import { ArrowRight, BadgeCheck, Eye, EyeOff, Leaf, LockKeyhole, Mail, ShieldCheck, Sprout, Truck, UserRound } from "lucide-react";
 import { motion } from "framer-motion";
 import { useAuth } from "@/lib/auth-context";
 import { api, endpoints, API_BASE } from "@/lib/api";
@@ -36,8 +36,41 @@ function GoogleButton() {
   );
 }
 
+function PasswordInput({ id, value, onChange, autoComplete, minLength }) {
+  const [show, setShow] = useState(false);
+
+  let inputType = "password";
+  let icon = <Eye size={17} />;
+  let label = "Show password";
+  if (show) {
+    inputType = "text";
+    icon = <EyeOff size={17} />;
+    label = "Hide password";
+  }
+
+  return (
+    <div className="group relative">
+      <LockKeyhole size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted group-focus-within:text-leaf" />
+      <input id={id} className="field !pl-10 !pr-11" type={inputType} autoComplete={autoComplete} minLength={minLength} value={value} onChange={onChange} required />
+      <button type="button" onClick={() => setShow(!show)} aria-label={label} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-leaf">
+        {icon}
+      </button>
+    </div>
+  );
+}
+
 const shell = (title, subtitle, children, footer) => (
   <div className="paper-grain relative overflow-hidden">
+    {[8, 22, 37, 51, 68, 83, 94].map((left, index) => (
+      <motion.span
+        key={left}
+        aria-hidden
+        animate={{ y: [0, -120], opacity: [0, 0.7, 0] }}
+        transition={{ duration: 6, delay: index * 0.8, repeat: Infinity }}
+        className="pointer-events-none absolute bottom-10 h-3 w-3 rounded-bl-full rounded-tr-full bg-leaf"
+        style={{ left: `${left}%` }}
+      />
+    ))}
     <motion.div
       aria-hidden
       animate={{ y: [0, 22, 0], x: [0, 12, 0] }}
@@ -151,8 +184,14 @@ const shell = (title, subtitle, children, footer) => (
           transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
           className="w-full max-w-xl justify-self-center lg:max-w-none lg:justify-self-stretch"
         >
-          <div className="rounded-[1.4rem] bg-gradient-to-br from-leaf/60 via-line to-gold/60 p-px shadow-[0_35px_80px_-40px_rgba(23,74,50,.5)]">
-            <div className="rounded-[calc(1.4rem-1px)] bg-white p-6 sm:p-9">
+          <div className="relative overflow-hidden rounded-[2rem] bg-line p-[2px] shadow-[0_40px_90px_-35px_rgba(20,61,39,.55)]">
+            <motion.div
+              aria-hidden
+              animate={{ rotate: 360 }}
+              transition={{ duration: 7, repeat: Infinity, ease: "linear" }}
+              className="absolute -inset-1/2 bg-[conic-gradient(transparent_60%,#1f6b3a,#d4ee7a,transparent)]"
+            />
+            <div className="surface relative !rounded-[calc(2rem-2px)] !border-0 p-6 sm:p-9">
               <div className="mb-6">
                 <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-forest text-white lg:hidden">
                   <Sprout size={21} />
@@ -214,12 +253,9 @@ export function LoginForm() {
             <label className="label" htmlFor="login-password">Password</label>
             <Link href="/register" className="mb-1 text-xs text-leaf hover:underline">Need an account?</Link>
           </div>
-          <div className="group relative">
-            <LockKeyhole size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted transition-colors group-focus-within:text-leaf" />
-            <input id="login-password" className="field !pl-10" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
-          </div>
+          <PasswordInput id="login-password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
         </div>
-        <motion.button whileTap={{ scale: 0.98 }} className="btn-primary w-full" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</motion.button>
+        <motion.button whileTap={{ scale: 0.98 }} className="btn-primary w-full !rounded-full !py-4 shadow-lg" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</motion.button>
       </form>
 
       <div className="my-6 flex items-center gap-3 text-xs text-muted">
@@ -298,10 +334,7 @@ export function RegisterForm() {
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label className="label" htmlFor="reg-password">Password</label>
-            <div className="group relative">
-              <LockKeyhole size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted transition-colors group-focus-within:text-leaf" />
-              <input id="reg-password" className="field !pl-10" type="password" minLength={6} value={form.password} onChange={set("password")} required />
-            </div>
+            <PasswordInput id="reg-password" autoComplete="new-password" minLength={6} value={form.password} onChange={set("password")} />
             {form.password.length > 0 && (
               <ul className="mt-1.5 space-y-0.5 text-xs">
                 <li className={form.password.length >= 6 ? "text-leaf" : "text-rose-600"}>
@@ -348,7 +381,7 @@ export function RegisterForm() {
           </div>
         )}
 
-        <motion.button whileTap={{ scale: 0.98 }} className="btn-primary w-full" disabled={busy}>{busy ? "Creating account…" : "Create account"}</motion.button>
+        <motion.button whileTap={{ scale: 0.98 }} className="btn-primary w-full !rounded-full !py-4 shadow-lg" disabled={busy}>{busy ? "Creating account…" : "Create account"}</motion.button>
       </form>
 
       <div className="my-6 flex items-center gap-3 text-xs text-muted">
