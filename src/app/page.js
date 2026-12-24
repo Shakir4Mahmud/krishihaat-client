@@ -1,15 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import {
-  ArrowRight,
-  BadgeCheck,
-  Leaf,
-  ShieldCheck,
-  Sprout,
-  Truck,
-  Wallet,
-} from "lucide-react";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { BadgeCheck, Leaf, ShieldCheck, Sprout, Truck, Wallet } from "lucide-react";
 import { Hero } from "@/components/home/Hero";
 import { LatestHarvests, LatestHarvestsFallback } from "@/components/home/LatestHarvests";
 
@@ -47,85 +38,61 @@ export default function HomePage() {
     <div>
       <Hero />
 
-      <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-20">
-        <SectionHeading
-          eyebrow="How KrishiHaat works"
-          title="Three simple steps from field to home"
-          description="A short, transparent path that helps farmers plan and families eat well."
-          align="center"
-        />
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {steps.map(({ icon: Icon, title, text }, index) => (
-            <div key={title} className="step-card surface relative p-7">
-              <span className="absolute right-5 top-5 font-display text-4xl text-line">0{index + 1}</span>
-              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#eaf2ea] text-leaf">
-                <Icon size={22} />
-              </span>
-              <h3 className="mt-5 font-display text-xl text-forest">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
-            </div>
-          ))}
+      <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h2 className="section-title">Fresh from the field</h2>
+          <Link href="/batches" className="btn-secondary">See all batches</Link>
+        </div>
+        <div className="mt-10">
+          <Suspense fallback={<LatestHarvestsFallback />}>
+            <LatestHarvests />
+          </Suspense>
         </div>
       </section>
 
-      <section className="border-y border-line bg-white/60">
-        <div className="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-20">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading
-              eyebrow="Open now"
-              title="Fresh from the field"
-              description="These batches are accepting pre-orders right now."
-            />
-            <Link href="/batches" className="inline-flex items-center gap-1 text-sm font-semibold text-leaf hover:text-forest">
-              See all batches <ArrowRight size={16} />
-            </Link>
-          </div>
-          <div className="mt-10">
-            <Suspense fallback={<LatestHarvestsFallback />}>
-              <LatestHarvests />
-            </Suspense>
+      <section className="bg-[#143d27] text-white">
+        <div className="mx-auto max-w-7xl px-5 py-16 lg:px-8">
+          <h2 className="section-title !text-white">Four steps from field to home</h2>
+          <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {steps.map((step, index) => {
+              const Icon = step.icon;
+              const number = index + 1;
+
+              return (
+                <div key={step.title} className="border-t-4 border-[#f2a900] pt-5">
+                  <Icon size={32} className="text-[#f2a900]" />
+                  <h3 className="mt-4 font-display text-2xl font-bold">{number}. {step.title}</h3>
+                  <p className="mt-2 text-white/75">{step.text}</p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-20">
-        <SectionHeading
-          eyebrow="Why it matters"
-          title="A better deal on both sides"
-          description="KrishiHaat is built around trust, fairness and a season planned together."
-        />
+      <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8">
+        <h2 className="section-title">A better deal on both sides</h2>
         <div className="mt-10 grid gap-6 sm:grid-cols-3">
-          {promises.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="promise-card flex gap-4 rounded-2xl bg-white p-6 ring-1 ring-line">
-              <Icon size={22} className="mt-0.5 shrink-0 text-gold" />
-              <div>
-                <h3 className="font-semibold text-forest">{title}</h3>
-                <p className="mt-1 text-sm text-muted">{text}</p>
+          {promises.map((promise) => {
+            const Icon = promise.icon;
+
+            return (
+              <div key={promise.title} className="surface p-7">
+                <Icon size={28} className="text-jam" />
+                <h3 className="mt-4 font-display text-xl font-bold text-forest">{promise.title}</h3>
+                <p className="mt-2 text-muted">{promise.text}</p>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 pb-20 lg:px-8">
-        <div className="cta-panel relative overflow-hidden rounded-[2rem] bg-forest px-7 py-14 text-center text-white sm:px-12">
-          <div className="absolute -right-16 -top-16 h-60 w-60 rounded-full bg-white/5" />
-          <div className="absolute -bottom-20 -left-10 h-64 w-64 rounded-full bg-white/5" />
-          <p className="eyebrow !text-gold">Ready when you are</p>
-          <h2 className="mx-auto mt-4 max-w-2xl font-display text-3xl leading-tight sm:text-4xl">
-            Your next meal could start with a farmer&apos;s plan.
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-sm text-white/70">
-            Create a free account, choose your district, and follow every order from reservation to delivery.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link href="/register" className="btn-primary !bg-gold !text-forest hover:!bg-[#e5ad45]">
-              Join KrishiHaat
-            </Link>
-            <Link href="/ai" className="btn-secondary !border-white/40 !text-white hover:!bg-white hover:!text-forest">
-              Ask the AI assistant
-            </Link>
-          </div>
+      <section className="bg-[#f2a900] px-5 py-16 text-center text-[#17261c]">
+        <h2 className="section-title !text-[#17261c]">Join this season</h2>
+        <p className="mx-auto mt-3 max-w-xl">Create a free account and follow every order until delivery.</p>
+        <div className="mt-7 flex flex-wrap justify-center gap-3">
+          <Link href="/register" className="rounded-lg bg-[#4a1f4e] px-7 py-3 font-bold text-white">Join KrishiHaat</Link>
+          <Link href="/ai" className="rounded-lg border-2 border-[#17261c] px-7 py-3 font-bold">Ask the AI assistant</Link>
         </div>
       </section>
     </div>

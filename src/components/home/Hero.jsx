@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { CropImage } from "@/components/ui/CropImage";
 
@@ -19,7 +19,16 @@ const crops = [
   { name: "Chinigura Rice", months: [10, 11] },
 ];
 
+const slides = [
+  { name: "Mango", bangla: "আম", image: "/images/batches/mango-chapai-nawabganj.jpg" },
+  { name: "Rice", bangla: "ধান", image: "/images/batches/rice-natore.jpg" },
+  { name: "Honey", bangla: "মধু", image: "/images/batches/honey-satkhira.jpg" },
+  { name: "Pineapple", bangla: "আনারস", image: "/images/batches/pineapple-chapai-nawabganj.jpg" },
+];
+
 export function Hero() {
+  const [slideNumber, setSlideNumber] = useState(0);
+  const slide = slides[slideNumber];
   const [selectedMonth, setSelectedMonth] = useState(0);
 
   // show the current month when the page opens
@@ -33,82 +42,100 @@ export function Hero() {
     return () => clearTimeout(timer);
   }, []);
 
+  // go to the next slide after 5 seconds
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      const nextNumber = (slideNumber + 1) % slides.length;
+      setSlideNumber(nextNumber);
+    }, 5000);
+
+    return () => clearTimeout(timer);
+  }, [slideNumber]);
+
   const seasonCrops = crops.filter((crop) => crop.months.includes(selectedMonth));
 
   return (
     <section className="border-b border-line">
-      <div className="mx-auto max-w-7xl px-5 py-12 lg:px-8 lg:py-20">
-        <div className="grid items-center gap-10 lg:grid-cols-2">
+      <div className="relative h-[92vh] min-h-[640px] overflow-hidden bg-[#07130e] text-white">
+        <AnimatePresence>
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            key={slide.name}
+            initial={{ clipPath: "circle(0% at 80% 70%)", scale: 1.2 }}
+            animate={{ clipPath: "circle(150% at 80% 70%)", scale: 1 }}
+            exit={{ opacity: 0.99 }}
+            transition={{ duration: 1.4, ease: "easeInOut" }}
+            className="absolute inset-0"
           >
-            <h1 className="font-display text-5xl font-bold leading-tight text-forest lg:text-7xl">
-              Book the harvest before it is picked.
-            </h1>
-            <p className="mt-5 max-w-lg text-lg text-muted">
-              Reserve by the kilo from verified farmer groups. It is delivered to you after harvest.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/batches" className="btn-primary">Browse harvests</Link>
-              <Link href="/register" className="btn-secondary">Sell your harvest</Link>
-            </div>
+            <CropImage src={slide.image} alt={slide.name} width={1280} height={800} className="h-full w-full object-cover" />
           </motion.div>
+        </AnimatePresence>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7 }}
-          >
-            <CropImage
-              src="/images/products/mango.jpg"
-              alt="Fresh Himsagar mangoes"
-              className="aspect-[4/3] w-full rounded-t-full object-cover"
-            />
-          </motion.div>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#07130e] via-[#07130e]/60 to-transparent" />
+
+        <motion.p
+          key={slide.bangla}
+          aria-hidden
+          initial={{ opacity: 0, x: 80 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 1.2 }}
+          className="absolute right-[4%] top-[10%] text-[22vw] font-bold leading-tight text-transparent lg:text-[17rem]"
+          style={{ WebkitTextStroke: "2px #d4ee7a" }}
+        >
+          {slide.bangla}
+        </motion.p>
+
+        <div className="absolute bottom-36 left-0 right-0 mx-auto max-w-7xl px-5 lg:px-8">
+          <h1 className="font-display text-5xl font-bold leading-[1.05] lg:text-8xl">
+            <motion.span initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }} className="block">
+              Book the harvest
+            </motion.span>
+            <motion.span initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.2 }} className="block text-[#d4ee7a]">
+              before it is picked.
+            </motion.span>
+          </h1>
+          <Link href="/batches" className="mt-8 inline-block rounded-full bg-[#d4ee7a] px-9 py-4 font-bold text-[#07130e]">
+            Browse harvests
+          </Link>
         </div>
 
-        <div className="surface mt-14 p-5 lg:p-8">
-          <h2 className="font-display text-2xl font-bold text-forest">What is being harvested?</h2>
-          <p className="mt-1 text-sm text-muted">Pick a month to see the usual season.</p>
+        <div className="absolute bottom-8 left-0 right-0 mx-auto grid max-w-7xl grid-cols-4 gap-3 px-5 lg:px-8">
+          {slides.map((item, index) => (
+            <button key={item.name} onClick={() => setSlideNumber(index)} className="text-left text-sm font-bold">
+              {item.name}
+              <span className="mt-2 block h-[3px] bg-white/25">
+                {index === slideNumber && (
+                  <motion.span initial={{ width: "0%" }} animate={{ width: "100%" }} transition={{ duration: 5, ease: "linear" }} className="block h-full bg-[#d4ee7a]" />
+                )}
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
 
-          <div className="mt-5 grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-12">
-            {months.map((month, index) => {
-              let monthStyle = "border-line text-muted hover:border-leaf";
-              if (index === selectedMonth) {
-                monthStyle = "border-gold bg-forest text-cream";
-              }
+      <div className="mx-auto max-w-7xl px-5 py-10 lg:px-8">
+        <h2 className="font-display text-3xl font-bold text-forest">What is being harvested?</h2>
 
-              return (
-                <button
-                  key={month}
-                  onClick={() => setSelectedMonth(index)}
-                  aria-pressed={index === selectedMonth}
-                  className={`rounded-lg border-2 py-3 text-sm font-semibold ${monthStyle}`}
-                >
-                  {month}
-                </button>
-              );
-            })}
-          </div>
+        <div className="mt-5 grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-12">
+          {months.map((month, index) => {
+            let monthStyle = "surface text-muted";
+            if (index === selectedMonth) {
+              monthStyle = "bg-[#0f2a1f] text-[#d4ee7a]";
+            }
 
-          <motion.div
-            key={selectedMonth}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="mt-5 flex flex-wrap gap-3"
-          >
-            {seasonCrops.map((crop) => (
-              <Link
-                key={crop.name}
-                href={`/batches?search=${encodeURIComponent(crop.name)}`}
-                className="rounded-lg bg-gold/25 px-4 py-2 font-display font-bold text-forest"
-              >
-                {crop.name}
-              </Link>
-            ))}
-          </motion.div>
+            return (
+              <button key={month} onClick={() => setSelectedMonth(index)} aria-pressed={index === selectedMonth} className={`rounded-lg py-3 font-bold ${monthStyle}`}>
+                {month}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="mt-5 flex flex-wrap gap-3">
+          {seasonCrops.map((crop) => (
+            <Link key={crop.name} href={`/batches?search=${encodeURIComponent(crop.name)}`} className="rounded-full bg-[#1f6b3a] px-5 py-2 font-bold text-white">
+              {crop.name}
+            </Link>
+          ))}
         </div>
       </div>
     </section>
