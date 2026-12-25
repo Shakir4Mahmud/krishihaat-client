@@ -11,6 +11,7 @@ import { StatusBadge } from "@/components/dashboard/StatCard";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Spinner } from "@/components/ui/Spinner";
 import { CropImage } from "@/components/ui/CropImage";
+import { OrderJourney } from "@/components/dashboard/user/OrderJourney";
 
 const tabs = ["all", "pending", "confirmed", "dispatched", "delivered", "cancelled", "failed"];
 
@@ -98,8 +99,10 @@ export function UserOrders() {
                 </div>
               </div>
 
+              <OrderJourney order={order} />
+
               <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-line pt-4">
-                {order.paymentStatus === "unpaid" && order.status === "pending" && (
+                {order.gateway === "simulated" && order.paymentStatus === "unpaid" && order.status === "pending" && (
                   <Link href={`/payment/mock?tran_id=${encodeURIComponent(order.tranId)}`} className="btn-primary !py-2 !text-xs">
                     Complete payment
                   </Link>

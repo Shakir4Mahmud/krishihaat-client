@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { Leaf, Pencil, Plus, Trash2 } from "lucide-react";
 import { api, endpoints } from "@/lib/api";
 import { useApi } from "@/lib/useApi";
-import { CROP_CATEGORIES, CATEGORY_ICONS } from "@/lib/constants";
+import { CROP_CATEGORIES } from "@/lib/constants";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Spinner } from "@/components/ui/Spinner";
@@ -152,7 +152,7 @@ export function AdminCrops() {
             <article key={crop._id} className="surface p-5">
               <div className="flex items-start gap-4">
                 <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-cream text-2xl">
-                  {crop.image ? <CropImage src={crop.image} alt="" className="h-full w-full object-cover" /> : CATEGORY_ICONS[crop.category] || <Leaf size={22} />}
+                  {crop.image ? <CropImage src={crop.image} alt="" className="h-full w-full object-cover" /> : <Leaf size={22} />}
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">

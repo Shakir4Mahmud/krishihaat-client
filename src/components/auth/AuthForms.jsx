@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
-import { ArrowRight, BadgeCheck, Eye, EyeOff, Leaf, LockKeyhole, Mail, ShieldCheck, Sprout, Truck, UserRound } from "lucide-react";
+import { ArrowRight, BadgeCheck, Check, Eye, EyeOff, Leaf, LockKeyhole, Mail, ShieldCheck, Sprout, Truck, UserRound, X } from "lucide-react";
 import { motion } from "framer-motion";
 import { useAuth } from "@/lib/auth-context";
 import { api, endpoints, API_BASE } from "@/lib/api";
@@ -342,13 +342,13 @@ export function RegisterForm() {
             {form.password.length > 0 && (
               <ul className="mt-1.5 space-y-0.5 text-xs">
                 <li className={form.password.length >= 6 ? "text-leaf" : "text-rose-600"}>
-                  {form.password.length >= 6 ? "✓" : "✗"} At least 6 characters
+                  {form.password.length >= 6 ? <Check size={13} className="mr-1 inline" /> : <X size={13} className="mr-1 inline" />}At least 6 characters
                 </li>
                 <li className={/[A-Z]/.test(form.password) ? "text-leaf" : "text-rose-600"}>
-                  {/[A-Z]/.test(form.password) ? "✓" : "✗"} One uppercase letter
+                  {/[A-Z]/.test(form.password) ? <Check size={13} className="mr-1 inline" /> : <X size={13} className="mr-1 inline" />}One uppercase letter
                 </li>
                 <li className={/[a-z]/.test(form.password) ? "text-leaf" : "text-rose-600"}>
-                  {/[a-z]/.test(form.password) ? "✓" : "✗"} One lowercase letter
+                  {/[a-z]/.test(form.password) ? <Check size={13} className="mr-1 inline" /> : <X size={13} className="mr-1 inline" />}One lowercase letter
                 </li>
               </ul>
             )}

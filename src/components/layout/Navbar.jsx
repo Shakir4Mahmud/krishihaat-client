@@ -25,6 +25,8 @@ export function Navbar() {
     { href: "/", label: t("nav.home") },
     { href: "/batches", label: t("nav.batches") },
     { href: "/ai", label: t("nav.ai") },
+    { href: "/calendar", label: "Calendar" },
+    { href: "/districts", label: "Districts" },
     { href: "/about", label: t("nav.about") },
   ];
 
@@ -69,7 +71,7 @@ export function Navbar() {
       <nav className="mx-auto flex h-[74px] max-w-7xl items-center justify-between px-5 lg:px-8">
         <Logo />
 
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="hidden items-center gap-1 xl:flex">
           {links.map((link) => {
             let linkStyle = "text-muted hover:text-forest";
             if (isActive(link.href)) {
@@ -88,7 +90,7 @@ export function Navbar() {
           })}
         </div>
 
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden items-center gap-2 xl:flex">
           <button onClick={toggleTheme} className="btn-ghost !px-3 !py-2" aria-label="Toggle theme">
             {themeIcon}
           </button>
@@ -134,7 +136,7 @@ export function Navbar() {
         </div>
 
         <button
-          className="rounded-lg p-2 text-forest md:hidden"
+          className="rounded-lg p-2 text-forest xl:hidden"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle menu"
         >
@@ -143,7 +145,7 @@ export function Navbar() {
       </nav>
 
       {mobileOpen && (
-        <div className="border-t border-line bg-cream px-5 py-4 md:hidden">
+        <div className="border-t border-line bg-cream px-5 py-4 xl:hidden">
           <div className="flex flex-col gap-1">
             {links.map((link) => {
               let linkStyle = "text-muted";
