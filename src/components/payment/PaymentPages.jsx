@@ -63,6 +63,14 @@ function StatusCard({ kind }) {
     },
   }[kind];
 
+  // the last kg was taken by another buyer before this payment finished
+  if (result === "refund_pending") {
+    config.title = "Sold out, refund pending";
+    config.text = "Your payment was received, but the batch sold out. Your money will be refunded.";
+    config.className = "bg-amber-50 text-amber-700";
+    config.icon = AlertTriangle;
+  }
+
   const Icon = config.icon;
 
   return (

@@ -96,6 +96,9 @@ export function Hero() {
           <Link href="/batches" className="mt-8 inline-block rounded-full bg-[#d4ee7a] px-9 py-4 font-bold text-[#07130e]">
             Browse harvests
           </Link>
+          <Link href="/register" className="ml-3 mt-4 inline-block rounded-full border border-white/70 px-9 py-4 font-bold">
+            Sell your harvest
+          </Link>
         </div>
 
         <div className="absolute bottom-8 left-0 right-0 mx-auto grid max-w-7xl grid-cols-4 gap-3 px-5 lg:px-8">

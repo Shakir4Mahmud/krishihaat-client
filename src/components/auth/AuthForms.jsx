@@ -213,7 +213,11 @@ const shell = (title, subtitle, children, footer) => (
 export function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const next = searchParams.get("next") || "";
+  let next = searchParams.get("next") || "";
+  const isOwnPage = next.startsWith("/") && !next.startsWith("//");
+  if (!isOwnPage) {
+    next = "";
+  }
   const { signIn } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");

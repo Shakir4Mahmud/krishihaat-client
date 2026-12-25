@@ -49,7 +49,18 @@ export function BatchDetail() {
   if (!batch) return null;
 
   const quantityValue = Number(quantity);
-  const orderable = batch.status === "open" && batch.availableKg > 0;
+  // why can this person not order? empty text means ordering is allowed
+  let blockReason = "";
+  if (batch.status !== "open") {
+    blockReason = "This batch is not open for new pre-orders.";
+  } else if (batch.availableKg <= 0) {
+    blockReason = "This batch is sold out.";
+  } else if (new Date(batch.harvestDate) < new Date()) {
+    blockReason = "The harvest date for this batch has passed.";
+  } else if (isAuthenticated && user.role !== "user") {
+    blockReason = "Only buyers can place orders.";
+  }
+  const orderable = blockReason === "";
   const estimated =
     quantityValue > 0
       ? quantityValue * batch.pricePerKg + (batch.deliveryCharge || 0)
@@ -151,10 +162,18 @@ export function BatchDetail() {
             {!orderable ? (
               <div className="mt-6 rounded-xl bg-rose-50 p-5 text-center text-sm text-rose-700">
                 <Package size={22} className="mx-auto mb-2" />
-                This batch is not open for new pre-orders.
+                {blockReason}
               </div>
             ) : (
               <div className="mt-6 space-y-4">
+                {isAuthenticated && (
+                  <div className="space-y-2">
+                    <label className="label" htmlFor="buyer-name">Name</label>
+                    <input id="buyer-name" className="field" value={user.name} readOnly />
+                    <label className="label" htmlFor="buyer-email">Email</label>
+                    <input id="buyer-email" className="field" value={user.email} readOnly />
+                  </div>
+                )}
                 <div>
                   <label className="label" htmlFor="quantity">Quantity (kg)</label>
                   <input
